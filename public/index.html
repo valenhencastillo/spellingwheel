@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cleveland Spelling Bee — Wheel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --gold: #F4B73B; --gold-lt: #FFDA89; --yellow: #FFD220;
+    --green: #B2CC15; --green-dk: #99B71C; --gray: #606060; --white: #FFFFFF;
+  }
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--yellow);
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    overflow: hidden; position: relative;
+  }
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100'%3E%3Cpath d='M28 66L0 50V18L28 2l28 16v32z' fill='none' stroke='%23F4B73B' stroke-width='1.5'/%3E%3Cpath d='M28 100L0 84V52l28-16 28 16v32z' fill='none' stroke='%23F4B73B' stroke-width='1.5'/%3E%3C/svg%3E");
+    opacity: 0.35; pointer-events: none;
+  }
+  .container { position: relative; z-index: 1; text-align: center; padding: 2rem; }
+  .logo-bee { font-size: 5rem; animation: float 3s ease-in-out infinite; display: block; margin-bottom: 0.5rem; }
+  @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+  h1 {
+    font-family: 'Fredoka One', cursive;
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    color: var(--gray);
+    text-shadow: 3px 3px 0 var(--white), 5px 5px 0 rgba(0,0,0,0.1);
+    line-height: 1.1; margin-bottom: 0.25rem;
+  }
+  h1 span { color: var(--green-dk); }
+  .subtitle { font-size: 1.1rem; font-weight: 700; color: var(--gray); margin-bottom: 2.5rem; opacity: 0.8; }
+  .cards { display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; }
+  .card {
+    background: var(--white); border-radius: 24px; padding: 2rem 2.5rem; width: 240px;
+    text-decoration: none;
+    box-shadow: 0 8px 0 var(--gold), 0 12px 24px rgba(0,0,0,0.15);
+    transition: transform 0.15s, box-shadow 0.15s;
+    border: 3px solid var(--gold); cursor: pointer;
+  }
+  .card:hover { transform: translateY(-4px); box-shadow: 0 12px 0 var(--gold), 0 16px 32px rgba(0,0,0,0.2); }
+  .card:active { transform: translateY(2px); box-shadow: 0 4px 0 var(--gold), 0 6px 12px rgba(0,0,0,0.15); }
+  .card-icon { font-size: 3rem; margin-bottom: 0.75rem; display: block; }
+  .card-title { font-family: 'Fredoka One', cursive; font-size: 1.6rem; color: var(--gray); margin-bottom: 0.4rem; }
+  .card.host .card-title { color: var(--green-dk); }
+  .card.guest .card-title { color: var(--gold); }
+  .card-desc { font-size: 0.85rem; color: var(--gray); opacity: 0.75; line-height: 1.4; }
+  .badge { display: inline-block; margin-top: 1rem; padding: 0.3rem 0.9rem; border-radius: 50px; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; }
+  .card.host .badge { background: var(--green); color: var(--white); }
+  .card.guest .badge { background: var(--gold-lt); color: var(--gray); }
+  .stars { display: flex; gap: 0.4rem; justify-content: center; margin-top: 2rem; font-size: 1.8rem; }
+  .stars span { animation: pop 0.4s ease both; }
+  .stars span:nth-child(1) { animation-delay: 0.6s; }
+  .stars span:nth-child(2) { animation-delay: 0.8s; }
+  .stars span:nth-child(3) { animation-delay: 1s; }
+  @keyframes pop { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <span class="logo-bee">🐝</span>
+  <h1><span>CLEVELAND</span><br>SPELLING BEE</h1>
+  <p class="subtitle">Wheel of Words — Competition Tool</p>
+  <div class="cards">
+    <a class="card host" href="/host.html">
+      <span class="card-icon">🎛️</span>
+      <div class="card-title">HOST</div>
+      <p class="card-desc">Manage word lists, spin the wheel, and control the competition.</p>
+      <span class="badge">Organizer</span>
+    </a>
+    <a class="card guest" href="/guest.html">
+      <span class="card-icon">👁️</span>
+      <div class="card-title">GUEST</div>
+      <p class="card-desc">Watch the selected word appear live on screen as a spectator.</p>
+      <span class="badge">Audience</span>
+    </a>
+  </div>
+  <div class="stars"><span>⭐</span><span>⭐</span><span>⭐</span></div>
+</div>
+</body>
+</html>

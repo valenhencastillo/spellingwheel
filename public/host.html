@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Host — Cleveland Spelling Bee</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --gold: #F4B73B; --gold-lt: #FFDA89; --yellow: #FFD220;
+  --green: #B2CC15; --green-dk: #99B71C;
+  --gray: #606060; --gray-lt: #888; --white: #FFFFFF; --bg: #FFFBEA;
+}
+body { font-family: 'Nunito', sans-serif; background: var(--bg); color: var(--gray); min-height: 100vh; display: flex; flex-direction: column; }
+
+/* TOP BAR */
+.topbar {
+  background: var(--yellow); border-bottom: 4px solid var(--gold);
+  padding: 0.7rem 1.5rem; display: flex; align-items: center; gap: 1rem;
+  position: sticky; top: 0; z-index: 100;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+.topbar a { text-decoration: none; font-size: 1.3rem; }
+.topbar h1 { font-family: 'Fredoka One', cursive; font-size: 1.4rem; color: var(--gray); flex: 1; }
+.topbar h1 span { color: var(--green-dk); }
+.status-pill { display: flex; align-items: center; gap: 0.4rem; background: rgba(255,255,255,0.5); border-radius: 30px; padding: 0.3rem 0.8rem; font-size: 0.75rem; font-weight: 800; color: var(--gray); }
+.status-dot { width: 9px; height: 9px; border-radius: 50%; background: #ccc; transition: all 0.3s; }
+.status-dot.live { background: #4CAF50; box-shadow: 0 0 6px #4CAF50; animation: pulse 1.5s infinite; }
+.status-dot.error { background: #f44336; }
+@keyframes pulse { 0%,100% { box-shadow: 0 0 6px #4CAF50; } 50% { box-shadow: 0 0 14px #4CAF50; } }
+
+/* LAYOUT */
+.layout { display: grid; grid-template-columns: 340px 1fr; flex: 1; min-height: 0; }
+
+/* SIDEBAR */
+.sidebar { background: var(--white); border-right: 3px solid var(--gold-lt); display: flex; flex-direction: column; overflow: hidden; }
+.sidebar-tabs { display: flex; border-bottom: 3px solid var(--gold-lt); }
+.tab-btn {
+  flex: 1; padding: 0.75rem 0.5rem; background: none; border: none;
+  font-family: 'Nunito', sans-serif; font-size: 0.8rem; font-weight: 800;
+  color: var(--gray-lt); cursor: pointer; text-transform: uppercase; letter-spacing: 0.05em;
+  transition: all 0.2s; border-bottom: 3px solid transparent; margin-bottom: -3px;
+}
+.tab-btn.active { color: var(--green-dk); border-bottom-color: var(--green-dk); background: #f8fde8; }
+.tab-panel { display: none; flex-direction: column; flex: 1; overflow: hidden; }
+.tab-panel.active { display: flex; }
+
+/* PANEL */
+.panel-header { padding: 1rem; border-bottom: 2px solid var(--gold-lt); display: flex; align-items: center; gap: 0.5rem; }
+.panel-header h3 { font-family: 'Fredoka One', cursive; font-size: 1.1rem; color: var(--gray); flex: 1; }
+
+.btn { padding: 0.45rem 1rem; border: none; border-radius: 10px; font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 0.8rem; cursor: pointer; transition: all 0.15s; }
+.btn-green { background: var(--green); color: white; }
+.btn-green:hover { background: var(--green-dk); }
+.btn-gold { background: var(--gold); color: white; }
+.btn-gold:hover { background: #e0a020; }
+.btn-gray { background: #eee; color: var(--gray); }
+.btn-gray:hover { background: #ddd; }
+.btn-red { background: #ff6b6b; color: white; }
+.btn-red:hover { background: #e05555; }
+.btn-sm { padding: 0.3rem 0.6rem; font-size: 0.72rem; }
+.btn:active { transform: scale(0.96); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none !important; }
+
+.lists-container { padding: 0.75rem; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 0.5rem; }
+.list-item {
+  display: flex; align-items: center; gap: 0.5rem;
+  padding: 0.6rem 0.8rem; border-radius: 12px;
+  border: 2px solid var(--gold-lt); cursor: pointer;
+  transition: all 0.2s; background: var(--bg);
+}
+.list-item:hover { border-color: var(--gold); background: #fff8e1; }
+.list-item.active-list { border-color: var(--green); background: #f0facc; box-shadow: 0 2px 8px rgba(153,183,28,0.2); }
+.list-name { flex: 1; font-weight: 700; font-size: 0.9rem; }
+.list-count { font-size: 0.7rem; background: var(--gold-lt); padding: 0.15rem 0.5rem; border-radius: 20px; font-weight: 700; color: var(--gray); }
+.list-item.active-list .list-count { background: var(--green); color: white; }
+.list-actions { display: flex; gap: 0.3rem; }
+
+/* WORD EDITOR */
+.word-editor { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+.editor-header { padding: 0.75rem 1rem; background: #f8fde8; border-bottom: 2px solid var(--gold-lt); display: flex; align-items: center; gap: 0.5rem; }
+.editor-header span { font-weight: 700; font-size: 0.85rem; flex: 1; }
+.words-list { flex: 1; overflow-y: auto; padding: 0.5rem; }
+.word-tag { display: inline-flex; align-items: center; gap: 0.3rem; background: var(--yellow); border: 2px solid var(--gold); border-radius: 8px; padding: 0.25rem 0.5rem 0.25rem 0.7rem; margin: 0.25rem; font-weight: 700; font-size: 0.85rem; }
+.word-tag button { background: none; border: none; cursor: pointer; font-size: 0.7rem; color: var(--gray); padding: 0; line-height: 1; opacity: 0.6; }
+.word-tag button:hover { opacity: 1; color: #e00; }
+.add-word-row { padding: 0.75rem; border-top: 2px solid var(--gold-lt); display: flex; gap: 0.5rem; }
+.add-word-row input { flex: 1; padding: 0.5rem 0.75rem; border: 2px solid var(--gold-lt); border-radius: 10px; font-family: 'Nunito', sans-serif; font-size: 0.9rem; outline: none; }
+.add-word-row input:focus { border-color: var(--green); }
+
+/* DIALOG */
+.dialog-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.4); z-index: 200; align-items: center; justify-content: center; }
+.dialog-overlay.open { display: flex; }
+.dialog { background: white; border-radius: 20px; padding: 1.5rem; width: 320px; box-shadow: 0 20px 60px rgba(0,0,0,0.3); border: 3px solid var(--gold); }
+.dialog h3 { font-family: 'Fredoka One', cursive; font-size: 1.3rem; margin-bottom: 1rem; color: var(--gray); }
+.dialog input, .dialog textarea { width: 100%; padding: 0.6rem 0.8rem; border: 2px solid var(--gold-lt); border-radius: 10px; font-family: 'Nunito', sans-serif; font-size: 0.9rem; margin-bottom: 0.75rem; outline: none; resize: vertical; }
+.dialog input:focus, .dialog textarea:focus { border-color: var(--green); }
+.dialog-btns { display: flex; gap: 0.5rem; justify-content: flex-end; }
+
+/* MAIN WHEEL */
+.main { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 1.5rem; gap: 1.5rem; background: var(--bg); position: relative; overflow: hidden; }
+.main::before { content: ''; position: absolute; inset: 0; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100'%3E%3Cpath d='M28 66L0 50V18L28 2l28 16v32z' fill='none' stroke='%23F4B73B' stroke-width='1'/%3E%3Cpath d='M28 100L0 84V52l28-16 28 16v32z' fill='none' stroke='%23F4B73B' stroke-width='1'/%3E%3C/svg%3E"); opacity: 0.15; pointer-events: none; }
+
+.wheel-container { position: relative; z-index: 1; }
+#wheelCanvas { border-radius: 50%; box-shadow: 0 0 0 8px var(--gold), 0 0 0 12px var(--gold-lt), 0 8px 40px rgba(0,0,0,0.2); display: block; }
+.wheel-pointer { position: absolute; top: -20px; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: 16px solid transparent; border-right: 16px solid transparent; border-top: 36px solid var(--gray); filter: drop-shadow(0 3px 6px rgba(0,0,0,0.3)); z-index: 5; }
+.wheel-pointer::after { content: ''; position: absolute; top: -38px; left: -12px; width: 0; height: 0; border-left: 12px solid transparent; border-right: 12px solid transparent; border-top: 28px solid var(--gold); }
+
+.spin-btn { padding: 1rem 3rem; background: var(--green); color: white; border: none; border-radius: 50px; font-family: 'Fredoka One', cursive; font-size: 1.6rem; cursor: pointer; box-shadow: 0 6px 0 var(--green-dk), 0 8px 20px rgba(0,0,0,0.15); transition: all 0.15s; letter-spacing: 0.05em; z-index: 1; position: relative; }
+.spin-btn:hover { background: var(--green-dk); transform: translateY(-2px); }
+.spin-btn:active { transform: translateY(3px); box-shadow: 0 3px 0 var(--green-dk); }
+.spin-btn:disabled { background: #ccc; box-shadow: 0 6px 0 #aaa; cursor: not-allowed; transform: none; }
+
+.result-display { position: relative; z-index: 1; text-align: center; background: white; border-radius: 20px; padding: 1.25rem 2rem; border: 3px solid var(--gold); box-shadow: 0 4px 0 var(--gold-lt), 0 8px 24px rgba(0,0,0,0.1); min-width: 300px; }
+.result-label { font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gray-lt); margin-bottom: 0.3rem; }
+.result-word { font-family: 'Fredoka One', cursive; font-size: 2.2rem; color: var(--gray); min-height: 2.8rem; transition: all 0.3s; }
+.result-word.winner { color: var(--green-dk); animation: bounce 0.5s ease; }
+@keyframes bounce { 0%,100% { transform: scale(1); } 50% { transform: scale(1.15); } }
+
+.active-list-badge { position: relative; z-index: 1; background: var(--yellow); border: 2px solid var(--gold); border-radius: 12px; padding: 0.4rem 1rem; font-size: 0.8rem; font-weight: 800; color: var(--gray); text-align: center; }
+.active-list-badge span { color: var(--green-dk); }
+
+#confettiCanvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 999; }
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--gold-lt); border-radius: 10px; }
+.empty-state { text-align: center; padding: 2rem 1rem; color: var(--gray-lt); font-size: 0.85rem; }
+.empty-state div { font-size: 2rem; margin-bottom: 0.5rem; }
+
+@media (max-width: 768px) {
+  .layout { grid-template-columns: 1fr; }
+  .sidebar { max-height: 45vh; }
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <a href="/">🐝</a>
+  <h1><span>CLEVELAND</span> SPELLING BEE — Host</h1>
+  <div class="status-pill">
+    <div class="status-dot" id="statusDot"></div>
+    <span id="statusLabel">Conectando...</span>
+  </div>
+</div>
+
+<div class="layout">
+  <div class="sidebar">
+    <div class="sidebar-tabs">
+      <button class="tab-btn active" data-tab="lists">📋 Listas</button>
+      <button class="tab-btn" data-tab="editor">✏️ Editar</button>
+    </div>
+
+    <div class="tab-panel active" id="tab-lists">
+      <div class="panel-header">
+        <h3>🗂️ Mis Listas</h3>
+        <button class="btn btn-green btn-sm" id="newListBtn">+ Nueva</button>
+      </div>
+      <div class="lists-container" id="listsContainer">
+        <div class="empty-state"><div>📋</div>Sin listas todavía.<br>¡Crea tu primera lista!</div>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="tab-editor">
+      <div class="word-editor">
+        <div class="editor-header">
+          <span id="editorListName">Selecciona una lista</span>
+          <button class="btn btn-gold btn-sm" id="importCsvBtn">⬆ CSV</button>
+        </div>
+        <div class="words-list" id="wordsList">
+          <div class="empty-state"><div>✏️</div>Selecciona una lista<br>para editar palabras.</div>
+        </div>
+        <div class="add-word-row" id="addWordRow" style="display:none">
+          <input type="text" id="newWordInput" placeholder="Agregar palabra..." maxlength="60">
+          <button class="btn btn-green btn-sm" id="addWordBtn">Agregar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="main">
+    <div class="active-list-badge" id="activeListBadge">Sin lista activa — selecciona una</div>
+    <div class="wheel-container">
+      <div class="wheel-pointer"></div>
+      <canvas id="wheelCanvas" width="420" height="420"></canvas>
+    </div>
+    <div class="result-display">
+      <div class="result-label">Palabra Seleccionada</div>
+      <div class="result-word" id="resultWord">—</div>
+    </div>
+    <button class="spin-btn" id="spinBtn" disabled>🎯 ¡GIRAR!</button>
+  </div>
+</div>
+
+<!-- NEW LIST DIALOG -->
+<div class="dialog-overlay" id="newListDialog">
+  <div class="dialog">
+    <h3>📋 Nueva Lista</h3>
+    <input type="text" id="newListName" placeholder="Nombre (ej: Ronda 1, Nivel A...)" maxlength="40">
+    <textarea id="newListWords" rows="6" placeholder="Pega las palabras aquí, una por línea o separadas por comas..."></textarea>
+    <div class="dialog-btns">
+      <button class="btn btn-gray" id="cancelListBtn">Cancelar</button>
+      <button class="btn btn-green" id="saveListBtn">Crear Lista</button>
+    </div>
+  </div>
+</div>
+
+<canvas id="confettiCanvas"></canvas>
+<input type="file" id="csvFileInput" accept=".csv,.txt" style="display:none">
+
+<script>
+// ─── API helpers ──────────────────────────────────────────────
+async function api(method, path, body) {
+  const r = await fetch(path, {
+    method,
+    headers: body ? { 'Content-Type': 'application/json' } : {},
+    body: body ? JSON.stringify(body) : undefined
+  });
+  return r.json();
+}
+
+// ─── State (mirrored from server) ─────────────────────────────
+let appState = { lists: [], activeListId: null, currentWord: null, spinning: false };
+let editingListId = null;
+
+// ─── PALETTE ──────────────────────────────────────────────────
+const WHEEL_COLORS = ['#FFD220','#F4B73B','#FFDA89','#B2CC15','#99B71C','#FFD220','#F4B73B','#FFDA89','#B2CC15','#99B71C','#FFD220','#F4B73B'];
+const WHEEL_TEXT_COLORS = ['#606060','#FFFFFF','#606060','#FFFFFF','#FFFFFF','#606060','#FFFFFF','#606060','#FFFFFF','#FFFFFF','#606060','#FFFFFF'];
+
+// ─── WHEEL ────────────────────────────────────────────────────
+const canvas = document.getElementById('wheelCanvas');
+const ctx = canvas.getContext('2d');
+let currentAngle = 0;
+let isSpinning = false;
+
+function drawWheel(words, angle) {
+  const W = canvas.width, H = canvas.height, cx = W/2, cy = H/2, r = W/2 - 4;
+  ctx.clearRect(0, 0, W, H);
+  if (!words || words.length === 0) {
+    ctx.fillStyle = '#f5f5f5'; ctx.beginPath(); ctx.arc(cx,cy,r,0,Math.PI*2); ctx.fill();
+    ctx.strokeStyle = '#ddd'; ctx.lineWidth = 3; ctx.stroke();
+    ctx.fillStyle = '#aaa'; ctx.font = 'bold 16px Nunito, sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText('Sin palabras cargadas', cx, cy - 8); ctx.fillText('Selecciona una lista →', cx, cy + 14);
+    return;
+  }
+  const sliceAngle = (Math.PI * 2) / words.length;
+  words.forEach((word, i) => {
+    const startAngle = angle + i * sliceAngle, endAngle = startAngle + sliceAngle, midAngle = startAngle + sliceAngle / 2;
+    ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, r, startAngle, endAngle); ctx.closePath();
+    ctx.fillStyle = WHEEL_COLORS[i % WHEEL_COLORS.length]; ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,0.6)'; ctx.lineWidth = 2; ctx.stroke();
+    ctx.save(); ctx.translate(cx, cy); ctx.rotate(midAngle);
+    const textR = r * 0.62;
+    ctx.fillStyle = WHEEL_TEXT_COLORS[i % WHEEL_TEXT_COLORS.length];
+    const maxLen = words.length > 16 ? 8 : words.length > 8 ? 11 : 14;
+    const label = word.length > maxLen ? word.slice(0, maxLen - 1) + '…' : word;
+    const fontSize = words.length > 20 ? 9 : words.length > 12 ? 11 : words.length > 6 ? 13 : 16;
+    ctx.font = `800 ${fontSize}px Nunito, sans-serif`; ctx.textAlign = 'right';
+    ctx.shadowColor = 'rgba(0,0,0,0.2)'; ctx.shadowBlur = 2;
+    ctx.fillText(label, textR, fontSize * 0.36); ctx.restore();
+  });
+  ctx.beginPath(); ctx.arc(cx, cy, 22, 0, Math.PI*2); ctx.fillStyle = '#606060'; ctx.fill();
+  ctx.beginPath(); ctx.arc(cx, cy, 16, 0, Math.PI*2); ctx.fillStyle = '#FFD220'; ctx.fill();
+  ctx.beginPath(); ctx.arc(cx, cy, 8, 0, Math.PI*2); ctx.fillStyle = '#606060'; ctx.fill();
+}
+
+function spinWheel(words, callback) {
+  if (isSpinning || !words || words.length === 0) return;
+  isSpinning = true;
+  const winnerIndex = Math.floor(Math.random() * words.length);
+  const sliceAngle = (Math.PI * 2) / words.length;
+  const extraSpins = (5 + Math.random() * 4) * Math.PI * 2;
+  const targetSliceCenter = -Math.PI/2 - (winnerIndex * sliceAngle + sliceAngle/2);
+  const targetAngle = currentAngle + extraSpins + (targetSliceCenter - currentAngle % (Math.PI*2) + Math.PI*2*10) % (Math.PI*2);
+  const startAngle = currentAngle, duration = 4000 + Math.random() * 1500, startTime = performance.now();
+  function easeOut(t) { return 1 - Math.pow(1 - t, 4); }
+  function animate(now) {
+    const progress = Math.min((now - startTime) / duration, 1);
+    currentAngle = startAngle + (targetAngle - startAngle) * easeOut(progress);
+    drawWheel(words, currentAngle);
+    if (progress < 1) requestAnimationFrame(animate);
+    else { currentAngle = targetAngle; isSpinning = false; callback(words[winnerIndex]); }
+  }
+  requestAnimationFrame(animate);
+}
+
+// ─── CONFETTI ─────────────────────────────────────────────────
+const confettiCanvas = document.getElementById('confettiCanvas');
+const cctx = confettiCanvas.getContext('2d');
+let confettiParts = [];
+function launchConfetti() {
+  confettiCanvas.width = window.innerWidth; confettiCanvas.height = window.innerHeight;
+  confettiParts = Array.from({length: 120}, () => ({
+    x: Math.random() * confettiCanvas.width, y: -20 - Math.random() * 80,
+    vx: (Math.random() - 0.5) * 4, vy: 2 + Math.random() * 4,
+    color: ['#FFD220','#F4B73B','#B2CC15','#FFFFFF','#99B71C','#FFDA89'][Math.floor(Math.random()*6)],
+    size: 6 + Math.random() * 8, rot: Math.random() * Math.PI * 2, rotV: (Math.random() - 0.5) * 0.15
+  }));
+  (function anim() {
+    cctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+    confettiParts.forEach(p => {
+      p.x += p.vx; p.y += p.vy; p.vy += 0.08; p.rot += p.rotV;
+      cctx.save(); cctx.translate(p.x, p.y); cctx.rotate(p.rot);
+      cctx.fillStyle = p.color; cctx.fillRect(-p.size/2, -p.size/4, p.size, p.size/2);
+      cctx.restore();
+    });
+    confettiParts = confettiParts.filter(p => p.y < confettiCanvas.height + 50);
+    if (confettiParts.length > 0) requestAnimationFrame(anim);
+    else cctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+  })();
+}
+
+// ─── RENDER ───────────────────────────────────────────────────
+function renderLists() {
+  const c = document.getElementById('listsContainer');
+  if (!appState.lists.length) {
+    c.innerHTML = `<div class="empty-state"><div>📋</div>Sin listas.<br>¡Crea la primera!</div>`; return;
+  }
+  c.innerHTML = appState.lists.map(l => `
+    <div class="list-item ${l.id === appState.activeListId ? 'active-list' : ''}">
+      <span class="list-name">${esc(l.name)}</span>
+      <span class="list-count">${l.words.length}p</span>
+      <div class="list-actions">
+        <button class="btn btn-gold btn-sm" onclick="activateList('${l.id}')">▶</button>
+        <button class="btn btn-gray btn-sm" onclick="editList('${l.id}')">✏️</button>
+        <button class="btn btn-red btn-sm" onclick="deleteList('${l.id}')">🗑</button>
+      </div>
+    </div>`).join('');
+}
+
+function renderEditor() {
+  const wl = document.getElementById('wordsList');
+  const en = document.getElementById('editorListName');
+  const ar = document.getElementById('addWordRow');
+  if (!editingListId) {
+    wl.innerHTML = `<div class="empty-state"><div>✏️</div>Selecciona una lista.</div>`;
+    en.textContent = 'Selecciona una lista'; ar.style.display = 'none'; return;
+  }
+  const list = appState.lists.find(l => l.id === editingListId);
+  if (!list) { editingListId = null; renderEditor(); return; }
+  en.textContent = `✏️ ${list.name}`; ar.style.display = 'flex';
+  if (!list.words.length) { wl.innerHTML = `<div class="empty-state"><div>💬</div>Sin palabras.<br>¡Agrega abajo!</div>`; return; }
+  wl.innerHTML = list.words.map((w, i) => `
+    <span class="word-tag">${esc(w)}<button onclick="removeWord('${list.id}',${i})">✕</button></span>`).join('');
+}
+
+function renderWheel() {
+  const activeList = appState.lists.find(l => l.id === appState.activeListId);
+  const words = activeList ? activeList.words : [];
+  document.getElementById('spinBtn').disabled = words.length < 2 || isSpinning;
+  const badge = document.getElementById('activeListBadge');
+  badge.innerHTML = activeList
+    ? `Lista activa: <span>${esc(activeList.name)}</span> — ${activeList.words.length} palabras`
+    : 'Sin lista activa — selecciona una';
+  const rw = document.getElementById('resultWord');
+  if (appState.currentWord) { rw.textContent = appState.currentWord; rw.className = 'result-word winner'; }
+  else { rw.textContent = '—'; rw.className = 'result-word'; }
+  drawWheel(words, currentAngle);
+}
+
+function render() { renderLists(); renderEditor(); renderWheel(); }
+
+// ─── ACTIONS ──────────────────────────────────────────────────
+async function activateList(id) {
+  await api('POST', `/api/lists/${id}/activate`);
+}
+async function editList(id) {
+  editingListId = id;
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelector('[data-tab="editor"]').classList.add('active');
+  document.getElementById('tab-editor').classList.add('active');
+  renderEditor();
+}
+async function deleteList(id) {
+  if (!confirm('¿Eliminar esta lista?')) return;
+  if (editingListId === id) editingListId = null;
+  await api('DELETE', `/api/lists/${id}`);
+}
+async function removeWord(listId, index) {
+  const list = appState.lists.find(l => l.id === listId);
+  if (!list) return;
+  const words = [...list.words];
+  words.splice(index, 1);
+  await api('PUT', `/api/lists/${listId}`, { words });
+}
+async function addWord(word) {
+  if (!editingListId) return;
+  const list = appState.lists.find(l => l.id === editingListId);
+  if (!list) return;
+  const w = word.trim();
+  if (!w || list.words.includes(w)) return;
+  await api('PUT', `/api/lists/${editingListId}`, { words: [...list.words, w] });
+}
+
+// ─── EVENTS ───────────────────────────────────────────────────
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const tab = btn.dataset.tab;
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(`tab-${tab}`).classList.add('active');
+    if (tab === 'editor') renderEditor();
+  });
+});
+
+document.getElementById('newListBtn').addEventListener('click', () => {
+  document.getElementById('newListName').value = '';
+  document.getElementById('newListWords').value = '';
+  document.getElementById('newListDialog').classList.add('open');
+  document.getElementById('newListName').focus();
+});
+document.getElementById('cancelListBtn').addEventListener('click', () => {
+  document.getElementById('newListDialog').classList.remove('open');
+});
+document.getElementById('newListDialog').addEventListener('click', e => {
+  if (e.target === document.getElementById('newListDialog')) document.getElementById('newListDialog').classList.remove('open');
+});
+document.getElementById('saveListBtn').addEventListener('click', async () => {
+  const name = document.getElementById('newListName').value.trim();
+  if (!name) { document.getElementById('newListName').focus(); return; }
+  const rawWords = document.getElementById('newListWords').value;
+  const words = rawWords.split(/[\n,]+/).map(w => w.trim()).filter(w => w.length > 0);
+  await api('POST', '/api/lists', { name, words });
+  document.getElementById('newListDialog').classList.remove('open');
+});
+
+document.getElementById('addWordBtn').addEventListener('click', () => {
+  addWord(document.getElementById('newWordInput').value);
+  document.getElementById('newWordInput').value = '';
+  document.getElementById('newWordInput').focus();
+});
+document.getElementById('newWordInput').addEventListener('keydown', e => {
+  if (e.key === 'Enter') { addWord(e.target.value); e.target.value = ''; }
+});
+
+document.getElementById('importCsvBtn').addEventListener('click', () => document.getElementById('csvFileInput').click());
+document.getElementById('csvFileInput').addEventListener('change', async e => {
+  const file = e.target.files[0]; if (!file || !editingListId) return;
+  const reader = new FileReader();
+  reader.onload = async ev => {
+    const words = ev.target.result.split(/[\n,\r]+/).map(w => w.trim().replace(/"/g,'')).filter(w => w.length > 0);
+    const list = appState.lists.find(l => l.id === editingListId); if (!list) return;
+    const merged = [...new Set([...list.words, ...words])];
+    await api('PUT', `/api/lists/${editingListId}`, { words: merged });
+  };
+  reader.readAsText(file); e.target.value = '';
+});
+
+document.getElementById('spinBtn').addEventListener('click', async () => {
+  const activeList = appState.lists.find(l => l.id === appState.activeListId);
+  if (!activeList || activeList.words.length < 2 || isSpinning) return;
+  document.getElementById('spinBtn').disabled = true;
+  document.getElementById('resultWord').textContent = '...';
+  document.getElementById('resultWord').className = 'result-word';
+  // Notify guests spinning started
+  await api('POST', '/api/spinning', { spinning: true });
+  spinWheel(activeList.words, async (winner) => {
+    // Send result to server → broadcasts to all guests
+    await api('POST', '/api/spin', { word: winner });
+    document.getElementById('spinBtn').disabled = false;
+    launchConfetti();
+  });
+});
+
+// ─── SSE — listen to server state changes ─────────────────────
+function connectSSE() {
+  const evtSource = new EventSource('/api/events');
+  evtSource.onopen = () => {
+    document.getElementById('statusDot').className = 'status-dot live';
+    document.getElementById('statusLabel').textContent = 'En vivo';
+  };
+  evtSource.onmessage = e => {
+    const data = JSON.parse(e.data);
+    if (data.type === 'state') {
+      // Only update non-wheel parts from server (wheel animation runs locally)
+      const prev = appState.currentWord;
+      appState = data.state;
+      if (appState.currentWord && appState.currentWord !== prev) {
+        document.getElementById('resultWord').textContent = appState.currentWord;
+        document.getElementById('resultWord').className = 'result-word winner';
+      }
+      renderLists();
+      renderWheel();
+    }
+  };
+  evtSource.onerror = () => {
+    document.getElementById('statusDot').className = 'status-dot error';
+    document.getElementById('statusLabel').textContent = 'Sin conexión';
+    evtSource.close();
+    setTimeout(connectSSE, 3000);
+  };
+}
+
+function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+// ─── INIT ─────────────────────────────────────────────────────
+connectSSE();
+api('GET', '/api/state').then(s => { appState = s; render(); });
+</script>
+</body>
+</html>
