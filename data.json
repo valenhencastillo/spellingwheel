@@ -1,0 +1,71 @@
+{
+  "lists": [
+    {
+      "id": "list_1776891730753",
+      "name": "LISTA A",
+      "words": [
+        "bat",
+        "rat",
+        "sky",
+        "pet",
+        "tree",
+        "doll",
+        "box",
+        "head",
+        "eye",
+        "draw",
+        "bed",
+        "sand",
+        "milk",
+        "bee",
+        "time",
+        "boot",
+        "zoo",
+        "five",
+        "game",
+        "kite",
+        "July",
+        "play",
+        "toy",
+        "pen",
+        "song"
+      ],
+      "usedWords": []
+    },
+    {
+      "id": "list_1776891737512",
+      "name": "LISTA B",
+      "words": [
+        "bat",
+        "rat",
+        "sky",
+        "pet",
+        "tree",
+        "doll",
+        "box",
+        "head",
+        "eye",
+        "draw",
+        "bed",
+        "sand",
+        "milk",
+        "bee",
+        "time",
+        "boot",
+        "zoo",
+        "five",
+        "game",
+        "kite",
+        "July",
+        "play",
+        "toy",
+        "pen",
+        "song"
+      ],
+      "usedWords": []
+    }
+  ],
+  "activeListId": "list_1776891737512",
+  "currentWord": null,
+  "spinning": false
+}
