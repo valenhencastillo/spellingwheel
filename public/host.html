@@ -60,6 +60,8 @@ body { font-family: 'Nunito', sans-serif; background: var(--bg); color: var(--gr
 .btn-gray:hover { background: #ddd; }
 .btn-red { background: #ff6b6b; color: white; }
 .btn-red:hover { background: #e05555; }
+.btn-blue { background: #4a90d9; color: white; }
+.btn-blue:hover { background: #357abd; }
 .btn-sm { padding: 0.3rem 0.6rem; font-size: 0.72rem; }
 .btn:active { transform: scale(0.96); }
 .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none !important; }
@@ -76,6 +78,9 @@ body { font-family: 'Nunito', sans-serif; background: var(--bg); color: var(--gr
 .list-name { flex: 1; font-weight: 700; font-size: 0.9rem; }
 .list-count { font-size: 0.7rem; background: var(--gold-lt); padding: 0.15rem 0.5rem; border-radius: 20px; font-weight: 700; color: var(--gray); }
 .list-item.active-list .list-count { background: var(--green); color: white; }
+/* Contador de usadas */
+.list-used-count { font-size: 0.7rem; background: #fde8e8; color: #c0392b; padding: 0.15rem 0.5rem; border-radius: 20px; font-weight: 700; display: none; }
+.list-item.has-used .list-used-count { display: inline-block; }
 .list-actions { display: flex; gap: 0.3rem; }
 
 /* WORD EDITOR */
@@ -84,6 +89,7 @@ body { font-family: 'Nunito', sans-serif; background: var(--bg); color: var(--gr
 .editor-header span { font-weight: 700; font-size: 0.85rem; flex: 1; }
 .words-list { flex: 1; overflow-y: auto; padding: 0.5rem; }
 .word-tag { display: inline-flex; align-items: center; gap: 0.3rem; background: var(--yellow); border: 2px solid var(--gold); border-radius: 8px; padding: 0.25rem 0.5rem 0.25rem 0.7rem; margin: 0.25rem; font-weight: 700; font-size: 0.85rem; }
+.word-tag.used { background: #f0f0f0; border-color: #ccc; color: #aaa; text-decoration: line-through; }
 .word-tag button { background: none; border: none; cursor: pointer; font-size: 0.7rem; color: var(--gray); padding: 0; line-height: 1; opacity: 0.6; }
 .word-tag button:hover { opacity: 1; color: #e00; }
 .add-word-row { padding: 0.75rem; border-top: 2px solid var(--gold-lt); display: flex; gap: 0.5rem; }
@@ -119,8 +125,35 @@ body { font-family: 'Nunito', sans-serif; background: var(--bg); color: var(--gr
 .result-word.winner { color: var(--green-dk); animation: bounce 0.5s ease; }
 @keyframes bounce { 0%,100% { transform: scale(1); } 50% { transform: scale(1.15); } }
 
-.active-list-badge { position: relative; z-index: 1; background: var(--yellow); border: 2px solid var(--gold); border-radius: 12px; padding: 0.4rem 1rem; font-size: 0.8rem; font-weight: 800; color: var(--gray); text-align: center; }
+/* ACTIVE LIST BADGE — con botón reset */
+.active-list-badge {
+  position: relative; z-index: 1;
+  background: var(--yellow); border: 2px solid var(--gold); border-radius: 12px;
+  padding: 0.4rem 0.75rem 0.4rem 1rem;
+  font-size: 0.8rem; font-weight: 800; color: var(--gray);
+  text-align: center;
+  display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; justify-content: center;
+}
 .active-list-badge span { color: var(--green-dk); }
+.active-list-badge .words-counter { font-size: 0.75rem; color: var(--gray-lt); font-weight: 700; }
+.active-list-badge .words-counter.low { color: #e05555; }
+.reset-btn {
+  padding: 0.3rem 0.75rem; background: #4a90d9; color: white; border: none;
+  border-radius: 8px; font-family: 'Nunito', sans-serif; font-weight: 800;
+  font-size: 0.72rem; cursor: pointer; transition: all 0.15s; white-space: nowrap;
+}
+.reset-btn:hover { background: #357abd; transform: scale(1.05); }
+.reset-btn:active { transform: scale(0.96); }
+.reset-btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+
+/* Pool agotado */
+.pool-empty-msg {
+  position: relative; z-index: 1;
+  background: #fff3cd; border: 2px solid #ffc107; border-radius: 12px;
+  padding: 0.75rem 1.25rem; font-size: 0.9rem; font-weight: 700; color: #856404;
+  text-align: center; display: none;
+}
+.pool-empty-msg.visible { display: block; }
 
 #confettiCanvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 999; }
 ::-webkit-scrollbar { width: 5px; }
@@ -181,10 +214,19 @@ body { font-family: 'Nunito', sans-serif; background: var(--bg); color: var(--gr
   </div>
 
   <div class="main">
-    <div class="active-list-badge" id="activeListBadge">Sin lista activa — selecciona una</div>
+    <div class="active-list-badge" id="activeListBadge">
+      <span id="badgeText">Sin lista activa — selecciona una</span>
+      <span class="words-counter" id="wordsCounter" style="display:none"></span>
+      <button class="reset-btn" id="resetPoolBtn" style="display:none" title="Reiniciar ruleta — restaura todas las palabras">🔄 Reiniciar ruleta</button>
+    </div>
+
+    <div class="pool-empty-msg" id="poolEmptyMsg">
+      🎉 ¡Todas las palabras han sido usadas! Presiona <strong>Reiniciar ruleta</strong> para comenzar de nuevo.
+    </div>
+
     <div class="wheel-container">
       <div class="wheel-pointer"></div>
-      <canvas id="wheelCanvas" width="420" height="420"></canvas>
+      <canvas id="wheelCanvas" width="520" height="520"></canvas>
     </div>
     <div class="result-display">
       <div class="result-label">Palabra Seleccionada</div>
@@ -221,9 +263,16 @@ async function api(method, path, body) {
   return r.json();
 }
 
-// ─── State (mirrored from server) ─────────────────────────────
+// ─── State ────────────────────────────────────────────────────
 let appState = { lists: [], activeListId: null, currentWord: null, spinning: false };
 let editingListId = null;
+
+// ─── Helpers: pool disponible ─────────────────────────────────
+function getAvailableWords(list) {
+  if (!list) return [];
+  const used = new Set(list.usedWords || []);
+  return list.words.filter(w => !used.has(w));
+}
 
 // ─── PALETTE ──────────────────────────────────────────────────
 const WHEEL_COLORS = ['#FFD220','#F4B73B','#FFDA89','#B2CC15','#99B71C','#FFD220','#F4B73B','#FFDA89','#B2CC15','#99B71C','#FFD220','#F4B73B'];
@@ -242,28 +291,60 @@ function drawWheel(words, angle) {
     ctx.fillStyle = '#f5f5f5'; ctx.beginPath(); ctx.arc(cx,cy,r,0,Math.PI*2); ctx.fill();
     ctx.strokeStyle = '#ddd'; ctx.lineWidth = 3; ctx.stroke();
     ctx.fillStyle = '#aaa'; ctx.font = 'bold 16px Nunito, sans-serif'; ctx.textAlign = 'center';
-    ctx.fillText('Sin palabras cargadas', cx, cy - 8); ctx.fillText('Selecciona una lista →', cx, cy + 14);
+    ctx.fillText('Sin palabras disponibles', cx, cy - 8);
+    ctx.fillText('Reinicia la ruleta →', cx, cy + 14);
     return;
   }
-  const sliceAngle = (Math.PI * 2) / words.length;
+
+  const n = words.length;
+  const sliceAngle = (Math.PI * 2) / n;
+
+  // Tamaño de fuente: mínimo 11px para que siempre sea legible
+  const fontSize = n > 24 ? 12 : n > 18 ? 13 : n > 12 ? 14 : n > 8 ? 15 : n > 4 ? 17 : 20;
+
+  // Ancho máximo disponible por rebanada en el punto de texto (arco a 80% del radio)
+  // Se usa para truncar dinámicamente según el espacio real
+  const textRadius = r * 0.82; // texto más cerca del borde
+  const innerPad = r * 0.22;   // espacio libre cerca del centro
+
   words.forEach((word, i) => {
-    const startAngle = angle + i * sliceAngle, endAngle = startAngle + sliceAngle, midAngle = startAngle + sliceAngle / 2;
+    const startAngle = angle + i * sliceAngle;
+    const endAngle   = startAngle + sliceAngle;
+    const midAngle   = startAngle + sliceAngle / 2;
+
+    // Slice
     ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, r, startAngle, endAngle); ctx.closePath();
     ctx.fillStyle = WHEEL_COLORS[i % WHEEL_COLORS.length]; ctx.fill();
-    ctx.strokeStyle = 'rgba(255,255,255,0.6)'; ctx.lineWidth = 2; ctx.stroke();
-    ctx.save(); ctx.translate(cx, cy); ctx.rotate(midAngle);
-    const textR = r * 0.62;
+    ctx.strokeStyle = 'rgba(255,255,255,0.7)'; ctx.lineWidth = 2; ctx.stroke();
+
+    // Texto
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(midAngle);
+
     ctx.fillStyle = WHEEL_TEXT_COLORS[i % WHEEL_TEXT_COLORS.length];
-    const maxLen = words.length > 16 ? 8 : words.length > 8 ? 11 : 14;
-    const label = word.length > maxLen ? word.slice(0, maxLen - 1) + '…' : word;
-    const fontSize = words.length > 20 ? 9 : words.length > 12 ? 11 : words.length > 6 ? 13 : 16;
-    ctx.font = `800 ${fontSize}px Nunito, sans-serif`; ctx.textAlign = 'right';
-    ctx.shadowColor = 'rgba(0,0,0,0.2)'; ctx.shadowBlur = 2;
-    ctx.fillText(label, textR, fontSize * 0.36); ctx.restore();
+    ctx.font = `800 ${fontSize}px Nunito, sans-serif`;
+    ctx.textAlign = 'right';
+    ctx.shadowColor = 'rgba(0,0,0,0.25)';
+    ctx.shadowBlur = 3;
+
+    // Calcular cuántos caracteres caben en el espacio disponible (radio - zona centro)
+    const availableWidth = textRadius - innerPad;
+    let label = word;
+    // Reducir label hasta que quepa
+    while (label.length > 1 && ctx.measureText(label).width > availableWidth) {
+      label = label.slice(0, -1);
+    }
+    if (label.length < word.length) label = label.slice(0, -1) + '…';
+
+    ctx.fillText(label, textRadius, fontSize * 0.36);
+    ctx.restore();
   });
-  ctx.beginPath(); ctx.arc(cx, cy, 22, 0, Math.PI*2); ctx.fillStyle = '#606060'; ctx.fill();
-  ctx.beginPath(); ctx.arc(cx, cy, 16, 0, Math.PI*2); ctx.fillStyle = '#FFD220'; ctx.fill();
-  ctx.beginPath(); ctx.arc(cx, cy, 8, 0, Math.PI*2); ctx.fillStyle = '#606060'; ctx.fill();
+
+  // Centro decorativo
+  ctx.beginPath(); ctx.arc(cx, cy, 24, 0, Math.PI*2); ctx.fillStyle = '#606060'; ctx.fill();
+  ctx.beginPath(); ctx.arc(cx, cy, 17, 0, Math.PI*2); ctx.fillStyle = '#FFD220'; ctx.fill();
+  ctx.beginPath(); ctx.arc(cx, cy, 9,  0, Math.PI*2); ctx.fillStyle = '#606060'; ctx.fill();
 }
 
 function spinWheel(words, callback) {
@@ -318,16 +399,21 @@ function renderLists() {
   if (!appState.lists.length) {
     c.innerHTML = `<div class="empty-state"><div>📋</div>Sin listas.<br>¡Crea la primera!</div>`; return;
   }
-  c.innerHTML = appState.lists.map(l => `
-    <div class="list-item ${l.id === appState.activeListId ? 'active-list' : ''}">
+  c.innerHTML = appState.lists.map(l => {
+    const usedCount = (l.usedWords || []).length;
+    const hasUsed = usedCount > 0;
+    return `
+    <div class="list-item ${l.id === appState.activeListId ? 'active-list' : ''} ${hasUsed ? 'has-used' : ''}">
       <span class="list-name">${esc(l.name)}</span>
       <span class="list-count">${l.words.length}p</span>
+      ${hasUsed ? `<span class="list-used-count">${usedCount} usadas</span>` : ''}
       <div class="list-actions">
         <button class="btn btn-gold btn-sm" onclick="activateList('${l.id}')">▶</button>
         <button class="btn btn-gray btn-sm" onclick="editList('${l.id}')">✏️</button>
         <button class="btn btn-red btn-sm" onclick="deleteList('${l.id}')">🗑</button>
       </div>
-    </div>`).join('');
+    </div>`;
+  }).join('');
 }
 
 function renderEditor() {
@@ -340,24 +426,52 @@ function renderEditor() {
   }
   const list = appState.lists.find(l => l.id === editingListId);
   if (!list) { editingListId = null; renderEditor(); return; }
+  const usedSet = new Set(list.usedWords || []);
   en.textContent = `✏️ ${list.name}`; ar.style.display = 'flex';
   if (!list.words.length) { wl.innerHTML = `<div class="empty-state"><div>💬</div>Sin palabras.<br>¡Agrega abajo!</div>`; return; }
   wl.innerHTML = list.words.map((w, i) => `
-    <span class="word-tag">${esc(w)}<button onclick="removeWord('${list.id}',${i})">✕</button></span>`).join('');
+    <span class="word-tag ${usedSet.has(w) ? 'used' : ''}">${esc(w)}<button onclick="removeWord('${list.id}',${i})">✕</button></span>`).join('');
 }
 
 function renderWheel() {
   const activeList = appState.lists.find(l => l.id === appState.activeListId);
-  const words = activeList ? activeList.words : [];
-  document.getElementById('spinBtn').disabled = words.length < 2 || isSpinning;
-  const badge = document.getElementById('activeListBadge');
-  badge.innerHTML = activeList
-    ? `Lista activa: <span>${esc(activeList.name)}</span> — ${activeList.words.length} palabras`
-    : 'Sin lista activa — selecciona una';
+  const availableWords = getAvailableWords(activeList);
+  const totalWords = activeList ? activeList.words.length : 0;
+  const usedCount = activeList ? (activeList.usedWords || []).length : 0;
+  const remaining = availableWords.length;
+  const poolEmpty = activeList && remaining === 0 && totalWords > 0;
+
+  // Botón girar — necesita al menos 2 palabras disponibles
+  document.getElementById('spinBtn').disabled = remaining < 2 || isSpinning;
+
+  // Badge de lista activa
+  const badgeText = document.getElementById('badgeText');
+  const wordsCounter = document.getElementById('wordsCounter');
+  const resetPoolBtn = document.getElementById('resetPoolBtn');
+  const poolEmptyMsg = document.getElementById('poolEmptyMsg');
+
+  if (activeList) {
+    badgeText.innerHTML = `Lista activa: <span>${esc(activeList.name)}</span>`;
+    wordsCounter.style.display = 'inline';
+    wordsCounter.textContent = `${remaining} de ${totalWords} disponibles`;
+    wordsCounter.className = 'words-counter' + (remaining <= 3 && remaining > 0 ? ' low' : '');
+    resetPoolBtn.style.display = 'inline-block';
+    resetPoolBtn.disabled = usedCount === 0;
+    poolEmptyMsg.className = 'pool-empty-msg' + (poolEmpty ? ' visible' : '');
+  } else {
+    badgeText.textContent = 'Sin lista activa — selecciona una';
+    wordsCounter.style.display = 'none';
+    resetPoolBtn.style.display = 'none';
+    poolEmptyMsg.className = 'pool-empty-msg';
+  }
+
+  // Palabra actual
   const rw = document.getElementById('resultWord');
   if (appState.currentWord) { rw.textContent = appState.currentWord; rw.className = 'result-word winner'; }
   else { rw.textContent = '—'; rw.className = 'result-word'; }
-  drawWheel(words, currentAngle);
+
+  // Dibujar rueda con palabras disponibles
+  drawWheel(availableWords, currentAngle);
 }
 
 function render() { renderLists(); renderEditor(); renderWheel(); }
@@ -393,6 +507,11 @@ async function addWord(word) {
   const w = word.trim();
   if (!w || list.words.includes(w)) return;
   await api('PUT', `/api/lists/${editingListId}`, { words: [...list.words, w] });
+}
+async function resetPool() {
+  if (!appState.activeListId) return;
+  if (!confirm('¿Reiniciar la ruleta? Todas las palabras vuelven al pool.')) return;
+  await api('POST', `/api/lists/${appState.activeListId}/reset`);
 }
 
 // ─── EVENTS ───────────────────────────────────────────────────
@@ -450,23 +569,24 @@ document.getElementById('csvFileInput').addEventListener('change', async e => {
   reader.readAsText(file); e.target.value = '';
 });
 
+document.getElementById('resetPoolBtn').addEventListener('click', resetPool);
+
 document.getElementById('spinBtn').addEventListener('click', async () => {
   const activeList = appState.lists.find(l => l.id === appState.activeListId);
-  if (!activeList || activeList.words.length < 2 || isSpinning) return;
+  const availableWords = getAvailableWords(activeList);
+  if (!activeList || availableWords.length < 2 || isSpinning) return;
   document.getElementById('spinBtn').disabled = true;
   document.getElementById('resultWord').textContent = '...';
   document.getElementById('resultWord').className = 'result-word';
-  // Notify guests spinning started
   await api('POST', '/api/spinning', { spinning: true });
-  spinWheel(activeList.words, async (winner) => {
-    // Send result to server → broadcasts to all guests
+  spinWheel(availableWords, async (winner) => {
     await api('POST', '/api/spin', { word: winner });
     document.getElementById('spinBtn').disabled = false;
     launchConfetti();
   });
 });
 
-// ─── SSE — listen to server state changes ─────────────────────
+// ─── SSE ──────────────────────────────────────────────────────
 function connectSSE() {
   const evtSource = new EventSource('/api/events');
   evtSource.onopen = () => {
@@ -476,7 +596,6 @@ function connectSSE() {
   evtSource.onmessage = e => {
     const data = JSON.parse(e.data);
     if (data.type === 'state') {
-      // Only update non-wheel parts from server (wheel animation runs locally)
       const prev = appState.currentWord;
       appState = data.state;
       if (appState.currentWord && appState.currentWord !== prev) {
@@ -484,6 +603,7 @@ function connectSSE() {
         document.getElementById('resultWord').className = 'result-word winner';
       }
       renderLists();
+      renderEditor();
       renderWheel();
     }
   };
