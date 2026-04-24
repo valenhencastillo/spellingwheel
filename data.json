@@ -30,7 +30,11 @@
         "pen",
         "song"
       ],
-      "usedWords": []
+      "usedWords": [],
+      "type": "normal",
+      "grade": "",
+      "listLetter": null,
+      "listNumber": null
     },
     {
       "id": "list_1776891737512",
@@ -62,10 +66,1168 @@
         "pen",
         "song"
       ],
-      "usedWords": []
+      "usedWords": [],
+      "type": "normal",
+      "grade": "",
+      "listLetter": null,
+      "listNumber": null
+    },
+    {
+      "id": "list_1777060538916",
+      "name": "1st Grade — List C",
+      "words": [
+        "bat",
+        "rat",
+        "sky",
+        "pet",
+        "tree",
+        "doll",
+        "box",
+        "head",
+        "eye",
+        "draw",
+        "bed",
+        "sand",
+        "milk",
+        "bee",
+        "time",
+        "boot",
+        "zoo",
+        "five",
+        "game",
+        "kite",
+        "July",
+        "play",
+        "toy",
+        "pen",
+        "song"
+      ],
+      "usedWords": [],
+      "type": "normal",
+      "grade": "1st Grade",
+      "listLetter": "C",
+      "listNumber": null
+    },
+    {
+      "id": "list_1777061696588",
+      "name": "1er Grado — List A",
+      "words": [
+        "bat",
+        "rat",
+        "sky",
+        "pet",
+        "tree",
+        "doll",
+        "box",
+        "head",
+        "eye",
+        "draw",
+        "bed",
+        "sand",
+        "milk",
+        "bee",
+        "time",
+        "boot",
+        "zoo",
+        "five",
+        "game",
+        "kite",
+        "July",
+        "play",
+        "toy",
+        "pen",
+        "song"
+      ],
+      "usedWords": [
+        "milk",
+        "sand",
+        "head",
+        "kite",
+        "zoo"
+      ],
+      "type": "normal",
+      "grade": "1er Grado",
+      "listLetter": "A",
+      "listNumber": null
+    },
+    {
+      "id": "list_1777061704841",
+      "name": "2do Grado — List A",
+      "words": [
+        "bat",
+        "rat",
+        "sky",
+        "pet",
+        "tree",
+        "doll",
+        "box",
+        "head",
+        "eye",
+        "draw",
+        "bed",
+        "sand",
+        "milk",
+        "bee",
+        "time",
+        "boot",
+        "zoo",
+        "five",
+        "game",
+        "kite",
+        "July",
+        "play",
+        "toy",
+        "pen",
+        "song"
+      ],
+      "usedWords": [],
+      "type": "normal",
+      "grade": "2do Grado",
+      "listLetter": "A",
+      "listNumber": null
+    },
+    {
+      "id": "list_1777063432974_i4p1",
+      "name": "1er Grado — List A",
+      "words": [
+        "bat",
+        "rat",
+        "sky"
+      ],
+      "usedWords": [],
+      "type": "normal",
+      "grade": "1er Grado",
+      "listLetter": "A",
+      "listNumber": null
+    },
+    {
+      "id": "list_1777063432974_vsc4",
+      "name": "1er Grado — List B",
+      "words": [
+        "pet",
+        "tree",
+        "doll"
+      ],
+      "usedWords": [],
+      "type": "normal",
+      "grade": "1er Grado",
+      "listLetter": "B",
+      "listNumber": null
+    },
+    {
+      "id": "list_1777063432974_x616",
+      "name": "1er Grado — List C",
+      "words": [
+        "box",
+        "head",
+        "eye"
+      ],
+      "usedWords": [],
+      "type": "normal",
+      "grade": "1er Grado",
+      "listLetter": "C",
+      "listNumber": null
+    },
+    {
+      "id": "list_1777063432974_hl0h",
+      "name": "2do Grado — List A",
+      "words": [
+        "draw",
+        "bed",
+        "sand"
+      ],
+      "usedWords": [],
+      "type": "normal",
+      "grade": "2do Grado",
+      "listLetter": "A",
+      "listNumber": null
+    },
+    {
+      "id": "list_1777063432974_4hlf",
+      "name": "2do Grado — List B",
+      "words": [
+        "milk",
+        "bee",
+        "time"
+      ],
+      "usedWords": [],
+      "type": "normal",
+      "grade": "2do Grado",
+      "listLetter": "B",
+      "listNumber": null
+    },
+    {
+      "id": "list_1777063432974_x7gl",
+      "name": "2do Grado — List C",
+      "words": [
+        "boot",
+        "zoo",
+        "five"
+      ],
+      "usedWords": [],
+      "type": "normal",
+      "grade": "2do Grado",
+      "listLetter": "C",
+      "listNumber": null
+    },
+    {
+      "id": "list_1777063432974_2nxh",
+      "name": "3er Grado — List A",
+      "words": [
+        "game",
+        "kite",
+        "July"
+      ],
+      "usedWords": [],
+      "type": "normal",
+      "grade": "3er Grado",
+      "listLetter": "A",
+      "listNumber": null
+    },
+    {
+      "id": "list_1777063432974_e41v",
+      "name": "3er Grado — List B",
+      "words": [
+        "play",
+        "toy",
+        "pen"
+      ],
+      "usedWords": [],
+      "type": "normal",
+      "grade": "3er Grado",
+      "listLetter": "B",
+      "listNumber": null
+    },
+    {
+      "id": "list_1777063432974_drl4",
+      "name": "3er Grado — List C",
+      "words": [
+        "song",
+        "light",
+        "flower"
+      ],
+      "usedWords": [],
+      "type": "normal",
+      "grade": "3er Grado",
+      "listLetter": "C",
+      "listNumber": null
+    },
+    {
+      "id": "list_1777063432974_mzc0",
+      "name": "4to Grado — List A",
+      "words": [
+        "mountain",
+        "river",
+        "ocean"
+      ],
+      "usedWords": [],
+      "type": "normal",
+      "grade": "4to Grado",
+      "listLetter": "A",
+      "listNumber": null
+    },
+    {
+      "id": "list_1777063432974_xeet",
+      "name": "4to Grado — List B",
+      "words": [
+        "forest",
+        "desert",
+        "island"
+      ],
+      "usedWords": [],
+      "type": "normal",
+      "grade": "4to Grado",
+      "listLetter": "B",
+      "listNumber": null
+    },
+    {
+      "id": "list_1777063432974_vzqv",
+      "name": "4to Grado — List C",
+      "words": [
+        "cave",
+        "valley",
+        "volcano"
+      ],
+      "usedWords": [],
+      "type": "normal",
+      "grade": "4to Grado",
+      "listLetter": "C",
+      "listNumber": null
+    },
+    {
+      "id": "list_1777063432974_alul",
+      "name": "5to Grado — List A",
+      "words": [
+        "history",
+        "science",
+        "math"
+      ],
+      "usedWords": [],
+      "type": "normal",
+      "grade": "5to Grado",
+      "listLetter": "A",
+      "listNumber": null
+    },
+    {
+      "id": "list_1777063432974_d9k8",
+      "name": "5to Grado — List B",
+      "words": [
+        "planet",
+        "galaxy",
+        "comet"
+      ],
+      "usedWords": [],
+      "type": "normal",
+      "grade": "5to Grado",
+      "listLetter": "B",
+      "listNumber": null
+    },
+    {
+      "id": "list_1777063432974_6c11",
+      "name": "5to Grado — List C",
+      "words": [
+        "orbit",
+        "asteroid",
+        "telescope"
+      ],
+      "usedWords": [],
+      "type": "normal",
+      "grade": "5to Grado",
+      "listLetter": "C",
+      "listNumber": null
+    },
+    {
+      "id": "list_1777063432974_cgea",
+      "name": "6to Grado — List A",
+      "words": [
+        "democracy",
+        "revolution",
+        "constitution"
+      ],
+      "usedWords": [],
+      "type": "normal",
+      "grade": "6to Grado",
+      "listLetter": "A",
+      "listNumber": null
+    },
+    {
+      "id": "list_1777063432974_esiv",
+      "name": "6to Grado — List B",
+      "words": [
+        "parliament",
+        "independence",
+        "government"
+      ],
+      "usedWords": [],
+      "type": "normal",
+      "grade": "6to Grado",
+      "listLetter": "B",
+      "listNumber": null
+    },
+    {
+      "id": "list_1777063432974_e7x3",
+      "name": "6to Grado — List C",
+      "words": [
+        "justice",
+        "liberty",
+        "equality"
+      ],
+      "usedWords": [],
+      "type": "normal",
+      "grade": "6to Grado",
+      "listLetter": "C",
+      "listNumber": null
+    },
+    {
+      "id": "list_1777063432974_vw48",
+      "name": "1er Grado — MR 1",
+      "words": [
+        "beautiful",
+        "mystery"
+      ],
+      "usedWords": [],
+      "type": "masterRound",
+      "grade": "1er Grado",
+      "listLetter": null,
+      "listNumber": 1
+    },
+    {
+      "id": "list_1777063432974_vfuk",
+      "name": "1er Grado — MR 2",
+      "words": [
+        "adventure",
+        "journey"
+      ],
+      "usedWords": [],
+      "type": "masterRound",
+      "grade": "1er Grado",
+      "listLetter": null,
+      "listNumber": 2
+    },
+    {
+      "id": "list_1777063432974_8xvt",
+      "name": "1er Grado — MR 3",
+      "words": [
+        "challenge",
+        "champion"
+      ],
+      "usedWords": [],
+      "type": "masterRound",
+      "grade": "1er Grado",
+      "listLetter": null,
+      "listNumber": 3
+    },
+    {
+      "id": "list_1777063432974_sl98",
+      "name": "1er Grado — MR 4",
+      "words": [
+        "diamond",
+        "rainbow"
+      ],
+      "usedWords": [],
+      "type": "masterRound",
+      "grade": "1er Grado",
+      "listLetter": null,
+      "listNumber": 4
+    },
+    {
+      "id": "list_1777063432974_mhti",
+      "name": "1er Grado — MR 5",
+      "words": [
+        "butterfly",
+        "dragonfly"
+      ],
+      "usedWords": [],
+      "type": "masterRound",
+      "grade": "1er Grado",
+      "listLetter": null,
+      "listNumber": 5
+    },
+    {
+      "id": "list_1777063432974_drn0",
+      "name": "1er Grado — MR 6",
+      "words": [
+        "strawberry",
+        "blueberry"
+      ],
+      "usedWords": [],
+      "type": "masterRound",
+      "grade": "1er Grado",
+      "listLetter": null,
+      "listNumber": 6
+    },
+    {
+      "id": "list_1777063432974_em49",
+      "name": "1er Grado — MR 7",
+      "words": [
+        "waterfall",
+        "thunder"
+      ],
+      "usedWords": [],
+      "type": "masterRound",
+      "grade": "1er Grado",
+      "listLetter": null,
+      "listNumber": 7
+    },
+    {
+      "id": "list_1777063432974_lrcz",
+      "name": "1er Grado — MR 8",
+      "words": [
+        "important",
+        "different"
+      ],
+      "usedWords": [],
+      "type": "masterRound",
+      "grade": "1er Grado",
+      "listLetter": null,
+      "listNumber": 8
+    },
+    {
+      "id": "list_1777063432974_cdu1",
+      "name": "1er Grado — MR 9",
+      "words": [
+        "together",
+        "forever"
+      ],
+      "usedWords": [],
+      "type": "masterRound",
+      "grade": "1er Grado",
+      "listLetter": null,
+      "listNumber": 9
+    },
+    {
+      "id": "list_1777063432974_oej6",
+      "name": "1er Grado — MR 10",
+      "words": [
+        "celebrate",
+        "imagine"
+      ],
+      "usedWords": [
+        "celebrate"
+      ],
+      "type": "masterRound",
+      "grade": "1er Grado",
+      "listLetter": null,
+      "listNumber": 10
+    },
+    {
+      "id": "list_1777063432974_kwfu",
+      "name": "2do Grado — MR 1",
+      "words": [
+        "magnificent",
+        "extraordinary"
+      ],
+      "usedWords": [],
+      "type": "masterRound",
+      "grade": "2do Grado",
+      "listLetter": null,
+      "listNumber": 1
+    },
+    {
+      "id": "list_1777063432974_n0as",
+      "name": "2do Grado — MR 2",
+      "words": [
+        "generous",
+        "brilliant"
+      ],
+      "usedWords": [],
+      "type": "masterRound",
+      "grade": "2do Grado",
+      "listLetter": null,
+      "listNumber": 2
+    },
+    {
+      "id": "list_1777063432974_fc2u",
+      "name": "2do Grado — MR 3",
+      "words": [
+        "enormous",
+        "discover"
+      ],
+      "usedWords": [],
+      "type": "masterRound",
+      "grade": "2do Grado",
+      "listLetter": null,
+      "listNumber": 3
+    },
+    {
+      "id": "list_1777063432974_txnt",
+      "name": "2do Grado — MR 4",
+      "words": [
+        "treasure",
+        "castle"
+      ],
+      "usedWords": [],
+      "type": "masterRound",
+      "grade": "2do Grado",
+      "listLetter": null,
+      "listNumber": 4
+    },
+    {
+      "id": "list_1777063432974_a0ez",
+      "name": "2do Grado — MR 5",
+      "words": [
+        "princess",
+        "knight"
+      ],
+      "usedWords": [],
+      "type": "masterRound",
+      "grade": "2do Grado",
+      "listLetter": null,
+      "listNumber": 5
+    },
+    {
+      "id": "list_1777063432974_a8lt",
+      "name": "2do Grado — MR 6",
+      "words": [
+        "volcano",
+        "earthquake"
+      ],
+      "usedWords": [],
+      "type": "masterRound",
+      "grade": "2do Grado",
+      "listLetter": null,
+      "listNumber": 6
+    },
+    {
+      "id": "list_1777063432974_dm00",
+      "name": "2do Grado — MR 7",
+      "words": [
+        "calendar",
+        "holiday"
+      ],
+      "usedWords": [],
+      "type": "masterRound",
+      "grade": "2do Grado",
+      "listLetter": null,
+      "listNumber": 7
+    },
+    {
+      "id": "list_1777063432975_bdnn",
+      "name": "2do Grado — MR 8",
+      "words": [
+        "library",
+        "museum"
+      ],
+      "usedWords": [],
+      "type": "masterRound",
+      "grade": "2do Grado",
+      "listLetter": null,
+      "listNumber": 8
+    },
+    {
+      "id": "list_1777063432975_ybfu",
+      "name": "2do Grado — MR 9",
+      "words": [
+        "delicious",
+        "favorite"
+      ],
+      "usedWords": [],
+      "type": "masterRound",
+      "grade": "2do Grado",
+      "listLetter": null,
+      "listNumber": 9
+    },
+    {
+      "id": "list_1777063432975_1ovs",
+      "name": "2do Grado — MR 10",
+      "words": [
+        "complete",
+        "remember"
+      ],
+      "usedWords": [],
+      "type": "masterRound",
+      "grade": "2do Grado",
+      "listLetter": null,
+      "listNumber": 10
+    },
+    {
+      "id": "list_1777063432975_egkl",
+      "name": "3er Grado — MR 1",
+      "words": [
+        "astonishing",
+        "unbelievable"
+      ],
+      "usedWords": [],
+      "type": "masterRound",
+      "grade": "3er Grado",
+      "listLetter": null,
+      "listNumber": 1
+    },
+    {
+      "id": "list_1777063432975_mknz",
+      "name": "3er Grado — MR 2",
+      "words": [
+        "responsible",
+        "independent"
+      ],
+      "usedWords": [],
+      "type": "masterRound",
+      "grade": "3er Grado",
+      "listLetter": null,
+      "listNumber": 2
+    },
+    {
+      "id": "list_1777063432975_lbe6",
+      "name": "3er Grado — MR 3",
+      "words": [
+        "confidence",
+        "patience"
+      ],
+      "usedWords": [],
+      "type": "masterRound",
+      "grade": "3er Grado",
+      "listLetter": null,
+      "listNumber": 3
+    },
+    {
+      "id": "list_1777063432975_znza",
+      "name": "3er Grado — MR 4",
+      "words": [
+        "disappear",
+        "understand"
+      ],
+      "usedWords": [],
+      "type": "masterRound",
+      "grade": "3er Grado",
+      "listLetter": null,
+      "listNumber": 4
+    },
+    {
+      "id": "list_1777063432975_6sz8",
+      "name": "3er Grado — MR 5",
+      "words": [
+        "appreciate",
+        "congratulate"
+      ],
+      "usedWords": [],
+      "type": "masterRound",
+      "grade": "3er Grado",
+      "listLetter": null,
+      "listNumber": 5
+    },
+    {
+      "id": "list_1777063432975_smc7",
+      "name": "3er Grado — MR 6",
+      "words": [
+        "experiment",
+        "observation"
+      ],
+      "usedWords": [],
+      "type": "masterRound",
+      "grade": "3er Grado",
+      "listLetter": null,
+      "listNumber": 6
+    },
+    {
+      "id": "list_1777063432975_61b1",
+      "name": "3er Grado — MR 7",
+      "words": [
+        "imagination",
+        "curiosity"
+      ],
+      "usedWords": [],
+      "type": "masterRound",
+      "grade": "3er Grado",
+      "listLetter": null,
+      "listNumber": 7
+    },
+    {
+      "id": "list_1777063432975_3bcg",
+      "name": "3er Grado — MR 8",
+      "words": [
+        "generosity",
+        "friendship"
+      ],
+      "usedWords": [],
+      "type": "masterRound",
+      "grade": "3er Grado",
+      "listLetter": null,
+      "listNumber": 8
+    },
+    {
+      "id": "list_1777063432975_xyxa",
+      "name": "3er Grado — MR 9",
+      "words": [
+        "adventurous",
+        "mysterious"
+      ],
+      "usedWords": [],
+      "type": "masterRound",
+      "grade": "3er Grado",
+      "listLetter": null,
+      "listNumber": 9
+    },
+    {
+      "id": "list_1777063432975_elnz",
+      "name": "3er Grado — MR 10",
+      "words": [
+        "spectacular",
+        "fantastic"
+      ],
+      "usedWords": [],
+      "type": "masterRound",
+      "grade": "3er Grado",
+      "listLetter": null,
+      "listNumber": 10
+    },
+    {
+      "id": "list_1777063432975_s0r8",
+      "name": "4to Grado — MR 1",
+      "words": [
+        "accommodate",
+        "accomplish"
+      ],
+      "usedWords": [],
+      "type": "masterRound",
+      "grade": "4to Grado",
+      "listLetter": null,
+      "listNumber": 1
+    },
+    {
+      "id": "list_1777063432975_vbrl",
+      "name": "4to Grado — MR 2",
+      "words": [
+        "acknowledge",
+        "affectionate"
+      ],
+      "usedWords": [],
+      "type": "masterRound",
+      "grade": "4to Grado",
+      "listLetter": null,
+      "listNumber": 2
+    },
+    {
+      "id": "list_1777063432975_pi8f",
+      "name": "4to Grado — MR 3",
+      "words": [
+        "ambitious",
+        "apologize"
+      ],
+      "usedWords": [],
+      "type": "masterRound",
+      "grade": "4to Grado",
+      "listLetter": null,
+      "listNumber": 3
+    },
+    {
+      "id": "list_1777063432975_ms5k",
+      "name": "4to Grado — MR 4",
+      "words": [
+        "appreciative",
+        "artistic"
+      ],
+      "usedWords": [],
+      "type": "masterRound",
+      "grade": "4to Grado",
+      "listLetter": null,
+      "listNumber": 4
+    },
+    {
+      "id": "list_1777063432975_tdcb",
+      "name": "4to Grado — MR 5",
+      "words": [
+        "astonishment",
+        "authentic"
+      ],
+      "usedWords": [],
+      "type": "masterRound",
+      "grade": "4to Grado",
+      "listLetter": null,
+      "listNumber": 5
+    },
+    {
+      "id": "list_1777063432975_03ee",
+      "name": "4to Grado — MR 6",
+      "words": [
+        "beneficial",
+        "boundaries"
+      ],
+      "usedWords": [],
+      "type": "masterRound",
+      "grade": "4to Grado",
+      "listLetter": null,
+      "listNumber": 6
+    },
+    {
+      "id": "list_1777063432975_dcuy",
+      "name": "4to Grado — MR 7",
+      "words": [
+        "challenging",
+        "character"
+      ],
+      "usedWords": [],
+      "type": "masterRound",
+      "grade": "4to Grado",
+      "listLetter": null,
+      "listNumber": 7
+    },
+    {
+      "id": "list_1777063432975_fnxx",
+      "name": "4to Grado — MR 8",
+      "words": [
+        "comfortable",
+        "commitment"
+      ],
+      "usedWords": [],
+      "type": "masterRound",
+      "grade": "4to Grado",
+      "listLetter": null,
+      "listNumber": 8
+    },
+    {
+      "id": "list_1777063432975_kytl",
+      "name": "4to Grado — MR 9",
+      "words": [
+        "compassion",
+        "concentrate"
+      ],
+      "usedWords": [],
+      "type": "masterRound",
+      "grade": "4to Grado",
+      "listLetter": null,
+      "listNumber": 9
+    },
+    {
+      "id": "list_1777063432975_qhah",
+      "name": "4to Grado — MR 10",
+      "words": [
+        "confidence",
+        "conscientious"
+      ],
+      "usedWords": [],
+      "type": "masterRound",
+      "grade": "4to Grado",
+      "listLetter": null,
+      "listNumber": 10
+    },
+    {
+      "id": "list_1777063432975_mxb1",
+      "name": "5to Grado — MR 1",
+      "words": [
+        "accommodation",
+        "accomplishment"
+      ],
+      "usedWords": [],
+      "type": "masterRound",
+      "grade": "5to Grado",
+      "listLetter": null,
+      "listNumber": 1
+    },
+    {
+      "id": "list_1777063432975_b4gr",
+      "name": "5to Grado — MR 2",
+      "words": [
+        "acknowledgment",
+        "affectionately"
+      ],
+      "usedWords": [],
+      "type": "masterRound",
+      "grade": "5to Grado",
+      "listLetter": null,
+      "listNumber": 2
+    },
+    {
+      "id": "list_1777063432975_c7qq",
+      "name": "5to Grado — MR 3",
+      "words": [
+        "ambitiously",
+        "apologetically"
+      ],
+      "usedWords": [],
+      "type": "masterRound",
+      "grade": "5to Grado",
+      "listLetter": null,
+      "listNumber": 3
+    },
+    {
+      "id": "list_1777063432975_8wk1",
+      "name": "5to Grado — MR 4",
+      "words": [
+        "appreciatively",
+        "artistically"
+      ],
+      "usedWords": [],
+      "type": "masterRound",
+      "grade": "5to Grado",
+      "listLetter": null,
+      "listNumber": 4
+    },
+    {
+      "id": "list_1777063432975_784l",
+      "name": "5to Grado — MR 5",
+      "words": [
+        "authentically",
+        "beneficially"
+      ],
+      "usedWords": [],
+      "type": "masterRound",
+      "grade": "5to Grado",
+      "listLetter": null,
+      "listNumber": 5
+    },
+    {
+      "id": "list_1777063432975_d9cl",
+      "name": "5to Grado — MR 6",
+      "words": [
+        "characteristically",
+        "compassionately"
+      ],
+      "usedWords": [],
+      "type": "masterRound",
+      "grade": "5to Grado",
+      "listLetter": null,
+      "listNumber": 6
+    },
+    {
+      "id": "list_1777063432975_yfx1",
+      "name": "5to Grado — MR 7",
+      "words": [
+        "conscientiously",
+        "consequentially"
+      ],
+      "usedWords": [],
+      "type": "masterRound",
+      "grade": "5to Grado",
+      "listLetter": null,
+      "listNumber": 7
+    },
+    {
+      "id": "list_1777063432975_bwju",
+      "name": "5to Grado — MR 8",
+      "words": [
+        "extraordinarily",
+        "magnificently"
+      ],
+      "usedWords": [],
+      "type": "masterRound",
+      "grade": "5to Grado",
+      "listLetter": null,
+      "listNumber": 8
+    },
+    {
+      "id": "list_1777063432975_b0rb",
+      "name": "5to Grado — MR 9",
+      "words": [
+        "spectacularly",
+        "unbelievably"
+      ],
+      "usedWords": [],
+      "type": "masterRound",
+      "grade": "5to Grado",
+      "listLetter": null,
+      "listNumber": 9
+    },
+    {
+      "id": "list_1777063432975_joym",
+      "name": "5to Grado — MR 10",
+      "words": [
+        "unconditionally",
+        "unquestionably"
+      ],
+      "usedWords": [],
+      "type": "masterRound",
+      "grade": "5to Grado",
+      "listLetter": null,
+      "listNumber": 10
+    },
+    {
+      "id": "list_1777063432975_ubsi",
+      "name": "6to Grado — MR 1",
+      "words": [
+        "accommodatingly",
+        "acknowledgeable"
+      ],
+      "usedWords": [],
+      "type": "masterRound",
+      "grade": "6to Grado",
+      "listLetter": null,
+      "listNumber": 1
+    },
+    {
+      "id": "list_1777063432975_wkpl",
+      "name": "6to Grado — MR 2",
+      "words": [
+        "affectionateness",
+        "ambitiousness"
+      ],
+      "usedWords": [],
+      "type": "masterRound",
+      "grade": "6to Grado",
+      "listLetter": null,
+      "listNumber": 2
+    },
+    {
+      "id": "list_1777063432975_l3vk",
+      "name": "6to Grado — MR 3",
+      "words": [
+        "apologetically",
+        "appreciativeness"
+      ],
+      "usedWords": [],
+      "type": "masterRound",
+      "grade": "6to Grado",
+      "listLetter": null,
+      "listNumber": 3
+    },
+    {
+      "id": "list_1777063432975_0wx3",
+      "name": "6to Grado — MR 4",
+      "words": [
+        "authenticity",
+        "beneficialness"
+      ],
+      "usedWords": [],
+      "type": "masterRound",
+      "grade": "6to Grado",
+      "listLetter": null,
+      "listNumber": 4
+    },
+    {
+      "id": "list_1777063432975_25pg",
+      "name": "6to Grado — MR 5",
+      "words": [
+        "characteristically",
+        "compassionateness"
+      ],
+      "usedWords": [],
+      "type": "masterRound",
+      "grade": "6to Grado",
+      "listLetter": null,
+      "listNumber": 5
+    },
+    {
+      "id": "list_1777063432975_ir3h",
+      "name": "6to Grado — MR 6",
+      "words": [
+        "conscientiousness",
+        "consequentialness"
+      ],
+      "usedWords": [],
+      "type": "masterRound",
+      "grade": "6to Grado",
+      "listLetter": null,
+      "listNumber": 6
+    },
+    {
+      "id": "list_1777063432975_sc7p",
+      "name": "6to Grado — MR 7",
+      "words": [
+        "extraordinariness",
+        "magnificence"
+      ],
+      "usedWords": [],
+      "type": "masterRound",
+      "grade": "6to Grado",
+      "listLetter": null,
+      "listNumber": 7
+    },
+    {
+      "id": "list_1777063432975_ctg6",
+      "name": "6to Grado — MR 8",
+      "words": [
+        "spectacularness",
+        "unbelievability"
+      ],
+      "usedWords": [],
+      "type": "masterRound",
+      "grade": "6to Grado",
+      "listLetter": null,
+      "listNumber": 8
+    },
+    {
+      "id": "list_1777063432975_88qx",
+      "name": "6to Grado — MR 9",
+      "words": [
+        "unconditionality",
+        "unquestionableness"
+      ],
+      "usedWords": [],
+      "type": "masterRound",
+      "grade": "6to Grado",
+      "listLetter": null,
+      "listNumber": 9
+    },
+    {
+      "id": "list_1777063432975_cui1",
+      "name": "6to Grado — MR 10",
+      "words": [
+        "interdisciplinary",
+        "multidimensional"
+      ],
+      "usedWords": [],
+      "type": "masterRound",
+      "grade": "6to Grado",
+      "listLetter": null,
+      "listNumber": 10
     }
   ],
-  "activeListId": "list_1776891737512",
+  "activeListId": "list_1777061696588",
   "currentWord": null,
-  "spinning": false
+  "spinning": false,
+  "masterRoundActive": false,
+  "masterRoundListId": null,
+  "masterRoundWords": [],
+  "masterRoundNumber": null,
+  "masterRoundGrade": null,
+  "masterRoundModal": false
 }

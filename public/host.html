@@ -12,166 +12,302 @@
   --gold: #F4B73B; --gold-lt: #FFDA89; --yellow: #FFD220;
   --green: #B2CC15; --green-dk: #99B71C;
   --gray: #606060; --gray-lt: #888; --white: #FFFFFF; --bg: #FFFBEA;
+  --purple: #8b5cf6; --purple-dk: #7c3aed; --purple-lt: #ede9fe;
+  --red: #ff6b6b; --red-dk: #e05555;
+  --blue: #4a90d9; --blue-dk: #357abd;
+  --listA: #22c55e; --listA-dk: #16a34a;
+  --listB: #f59e0b; --listB-dk: #d97706;
+  --listC: #ef4444; --listC-dk: #dc2626;
 }
 body { font-family: 'Nunito', sans-serif; background: var(--bg); color: var(--gray); min-height: 100vh; display: flex; flex-direction: column; }
 
 /* TOP BAR */
 .topbar {
   background: var(--yellow); border-bottom: 4px solid var(--gold);
-  padding: 0.7rem 1.5rem; display: flex; align-items: center; gap: 1rem;
-  position: sticky; top: 0; z-index: 100;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  padding: 0 1.5rem; height: 54px; display: flex; align-items: center; gap: 1rem;
+  position: sticky; top: 0; z-index: 100; box-shadow: 0 4px 12px rgba(0,0,0,0.1);
 }
-.topbar a { text-decoration: none; font-size: 1.3rem; }
 .topbar h1 { font-family: 'Fredoka One', cursive; font-size: 1.4rem; color: var(--gray); flex: 1; }
 .topbar h1 span { color: var(--green-dk); }
 .status-pill { display: flex; align-items: center; gap: 0.4rem; background: rgba(255,255,255,0.5); border-radius: 30px; padding: 0.3rem 0.8rem; font-size: 0.75rem; font-weight: 800; color: var(--gray); }
-.status-dot { width: 9px; height: 9px; border-radius: 50%; background: #ccc; transition: all 0.3s; }
+.status-dot { width: 9px; height: 9px; border-radius: 50%; background: #ccc; }
 .status-dot.live { background: #4CAF50; box-shadow: 0 0 6px #4CAF50; animation: pulse 1.5s infinite; }
 .status-dot.error { background: #f44336; }
 @keyframes pulse { 0%,100% { box-shadow: 0 0 6px #4CAF50; } 50% { box-shadow: 0 0 14px #4CAF50; } }
 
 /* LAYOUT */
-.layout { display: grid; grid-template-columns: 340px 1fr; flex: 1; min-height: 0; }
+.layout { display: grid; grid-template-columns: 360px 1fr; flex: 1; min-height: 0; height: calc(100vh - 54px); }
 
-/* SIDEBAR */
+/* ══ SIDEBAR ══════════════════════════════════════════════════ */
 .sidebar { background: var(--white); border-right: 3px solid var(--gold-lt); display: flex; flex-direction: column; overflow: hidden; }
 .sidebar-tabs { display: flex; border-bottom: 3px solid var(--gold-lt); }
 .tab-btn {
-  flex: 1; padding: 0.75rem 0.5rem; background: none; border: none;
-  font-family: 'Nunito', sans-serif; font-size: 0.8rem; font-weight: 800;
-  color: var(--gray-lt); cursor: pointer; text-transform: uppercase; letter-spacing: 0.05em;
+  flex: 1; padding: 0.7rem 0.4rem; background: none; border: none;
+  font-family: 'Nunito', sans-serif; font-size: 0.7rem; font-weight: 800;
+  color: var(--gray-lt); cursor: pointer; text-transform: uppercase; letter-spacing: 0.04em;
   transition: all 0.2s; border-bottom: 3px solid transparent; margin-bottom: -3px;
 }
 .tab-btn.active { color: var(--green-dk); border-bottom-color: var(--green-dk); background: #f8fde8; }
 .tab-panel { display: none; flex-direction: column; flex: 1; overflow: hidden; }
 .tab-panel.active { display: flex; }
 
-/* PANEL */
-.panel-header { padding: 1rem; border-bottom: 2px solid var(--gold-lt); display: flex; align-items: center; gap: 0.5rem; }
-.panel-header h3 { font-family: 'Fredoka One', cursive; font-size: 1.1rem; color: var(--gray); flex: 1; }
+/* ── Lists tab ── */
+.panel-header { padding: 0.75rem 1rem; border-bottom: 2px solid var(--gold-lt); display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+.panel-header h3 { font-family: 'Fredoka One', cursive; font-size: 1rem; color: var(--gray); flex: 1; }
 
-.btn { padding: 0.45rem 1rem; border: none; border-radius: 10px; font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 0.8rem; cursor: pointer; transition: all 0.15s; }
-.btn-green { background: var(--green); color: white; }
-.btn-green:hover { background: var(--green-dk); }
-.btn-gold { background: var(--gold); color: white; }
-.btn-gold:hover { background: #e0a020; }
-.btn-gray { background: #eee; color: var(--gray); }
-.btn-gray:hover { background: #ddd; }
-.btn-red { background: #ff6b6b; color: white; }
-.btn-red:hover { background: #e05555; }
-.btn-blue { background: #4a90d9; color: white; }
-.btn-blue:hover { background: #357abd; }
-.btn-sm { padding: 0.3rem 0.6rem; font-size: 0.72rem; }
+.lists-scroll { flex: 1; overflow-y: auto; padding: 0.6rem; }
+
+/* Grade group */
+.grade-group { margin-bottom: 0.75rem; border: 2px solid var(--gold-lt); border-radius: 14px; overflow: hidden; }
+.grade-header {
+  background: var(--yellow); padding: 0.5rem 0.8rem;
+  display: flex; align-items: center; gap: 0.5rem; cursor: pointer;
+  font-family: 'Fredoka One', cursive; font-size: 0.95rem; color: var(--gray);
+  user-select: none;
+}
+.grade-header .grade-toggle { margin-left: auto; font-size: 0.75rem; opacity: 0.6; transition: transform 0.2s; }
+.grade-group.collapsed .grade-toggle { transform: rotate(-90deg); }
+.grade-body { background: var(--bg); }
+.grade-group.collapsed .grade-body { display: none; }
+
+.list-section-label {
+  padding: 0.35rem 0.8rem; font-size: 0.65rem; font-weight: 900;
+  text-transform: uppercase; letter-spacing: 0.08em; color: var(--gray-lt);
+  background: rgba(0,0,0,0.03); border-top: 1px solid var(--gold-lt);
+}
+.list-section-label:first-child { border-top: none; }
+
+.list-row {
+  display: flex; align-items: center; gap: 0.4rem;
+  padding: 0.45rem 0.8rem; border-top: 1px solid rgba(0,0,0,0.04);
+  cursor: pointer; transition: background 0.15s;
+}
+.list-row:hover { background: #fff8e1; }
+.list-row.active-list { background: #f0facc; }
+
+.list-badge {
+  flex-shrink: 0; width: 28px; height: 28px; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Fredoka One', cursive; font-size: 0.85rem; color: white;
+}
+.list-badge.A { background: var(--listA); }
+.list-badge.B { background: var(--listB); }
+.list-badge.C { background: var(--listC); }
+.list-badge.MR { background: var(--purple); font-size: 0.7rem; }
+
+.list-row-name { flex: 1; font-weight: 700; font-size: 0.82rem; line-height: 1.2; }
+.list-row-count { font-size: 0.65rem; background: var(--gold-lt); padding: 0.1rem 0.4rem; border-radius: 12px; font-weight: 700; color: var(--gray); white-space: nowrap; }
+.list-row.active-list .list-row-count { background: var(--green); color: white; }
+.list-row-used { font-size: 0.65rem; background: #fde8e8; color: #c0392b; padding: 0.1rem 0.4rem; border-radius: 12px; font-weight: 700; display: none; }
+.list-row.has-used .list-row-used { display: inline-block; }
+.list-row-actions { display: flex; gap: 0.2rem; }
+
+/* Buttons */
+.btn { padding: 0.4rem 0.85rem; border: none; border-radius: 9px; font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 0.78rem; cursor: pointer; transition: all 0.15s; }
+.btn-green { background: var(--green); color: white; } .btn-green:hover { background: var(--green-dk); }
+.btn-gold  { background: var(--gold);  color: white; } .btn-gold:hover  { background: #e0a020; }
+.btn-gray  { background: #eee; color: var(--gray); } .btn-gray:hover  { background: #ddd; }
+.btn-red   { background: var(--red);  color: white; } .btn-red:hover   { background: var(--red-dk); }
+.btn-blue  { background: var(--blue); color: white; } .btn-blue:hover  { background: var(--blue-dk); }
+.btn-purple{ background: var(--purple);color: white;} .btn-purple:hover{ background: var(--purple-dk); }
+.btn-sm { padding: 0.25rem 0.5rem; font-size: 0.68rem; }
 .btn:active { transform: scale(0.96); }
 .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none !important; }
 
-.lists-container { padding: 0.75rem; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 0.5rem; }
-.list-item {
-  display: flex; align-items: center; gap: 0.5rem;
-  padding: 0.6rem 0.8rem; border-radius: 12px;
-  border: 2px solid var(--gold-lt); cursor: pointer;
-  transition: all 0.2s; background: var(--bg);
-}
-.list-item:hover { border-color: var(--gold); background: #fff8e1; }
-.list-item.active-list { border-color: var(--green); background: #f0facc; box-shadow: 0 2px 8px rgba(153,183,28,0.2); }
-.list-name { flex: 1; font-weight: 700; font-size: 0.9rem; }
-.list-count { font-size: 0.7rem; background: var(--gold-lt); padding: 0.15rem 0.5rem; border-radius: 20px; font-weight: 700; color: var(--gray); }
-.list-item.active-list .list-count { background: var(--green); color: white; }
-/* Contador de usadas */
-.list-used-count { font-size: 0.7rem; background: #fde8e8; color: #c0392b; padding: 0.15rem 0.5rem; border-radius: 20px; font-weight: 700; display: none; }
-.list-item.has-used .list-used-count { display: inline-block; }
-.list-actions { display: flex; gap: 0.3rem; }
-
-/* WORD EDITOR */
+/* ── Editor tab ── */
 .word-editor { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
-.editor-header { padding: 0.75rem 1rem; background: #f8fde8; border-bottom: 2px solid var(--gold-lt); display: flex; align-items: center; gap: 0.5rem; }
-.editor-header span { font-weight: 700; font-size: 0.85rem; flex: 1; }
+.editor-header { padding: 0.65rem 1rem; background: #f8fde8; border-bottom: 2px solid var(--gold-lt); display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+.editor-header span { font-weight: 700; font-size: 0.82rem; flex: 1; min-width: 0; }
 .words-list { flex: 1; overflow-y: auto; padding: 0.5rem; }
-.word-tag { display: inline-flex; align-items: center; gap: 0.3rem; background: var(--yellow); border: 2px solid var(--gold); border-radius: 8px; padding: 0.25rem 0.5rem 0.25rem 0.7rem; margin: 0.25rem; font-weight: 700; font-size: 0.85rem; }
+.word-tag { display: inline-flex; align-items: center; gap: 0.25rem; background: var(--yellow); border: 2px solid var(--gold); border-radius: 8px; padding: 0.2rem 0.45rem 0.2rem 0.6rem; margin: 0.2rem; font-weight: 700; font-size: 0.82rem; }
 .word-tag.used { background: #f0f0f0; border-color: #ccc; color: #aaa; text-decoration: line-through; }
-.word-tag button { background: none; border: none; cursor: pointer; font-size: 0.7rem; color: var(--gray); padding: 0; line-height: 1; opacity: 0.6; }
+.word-tag button { background: none; border: none; cursor: pointer; font-size: 0.65rem; color: var(--gray); padding: 0; opacity: 0.5; }
 .word-tag button:hover { opacity: 1; color: #e00; }
-.add-word-row { padding: 0.75rem; border-top: 2px solid var(--gold-lt); display: flex; gap: 0.5rem; }
-.add-word-row input { flex: 1; padding: 0.5rem 0.75rem; border: 2px solid var(--gold-lt); border-radius: 10px; font-family: 'Nunito', sans-serif; font-size: 0.9rem; outline: none; }
+.add-word-row { padding: 0.65rem; border-top: 2px solid var(--gold-lt); display: flex; gap: 0.5rem; }
+.add-word-row input { flex: 1; padding: 0.45rem 0.7rem; border: 2px solid var(--gold-lt); border-radius: 9px; font-family: 'Nunito', sans-serif; font-size: 0.88rem; outline: none; }
 .add-word-row input:focus { border-color: var(--green); }
 
-/* DIALOG */
-.dialog-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.4); z-index: 200; align-items: center; justify-content: center; }
-.dialog-overlay.open { display: flex; }
-.dialog { background: white; border-radius: 20px; padding: 1.5rem; width: 320px; box-shadow: 0 20px 60px rgba(0,0,0,0.3); border: 3px solid var(--gold); }
-.dialog h3 { font-family: 'Fredoka One', cursive; font-size: 1.3rem; margin-bottom: 1rem; color: var(--gray); }
-.dialog input, .dialog textarea { width: 100%; padding: 0.6rem 0.8rem; border: 2px solid var(--gold-lt); border-radius: 10px; font-family: 'Nunito', sans-serif; font-size: 0.9rem; margin-bottom: 0.75rem; outline: none; resize: vertical; }
-.dialog input:focus, .dialog textarea:focus { border-color: var(--green); }
-.dialog-btns { display: flex; gap: 0.5rem; justify-content: flex-end; }
+/* ══ MAIN ═════════════════════════════════════════════════════ */
+.main { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding: 1.25rem 1.5rem; gap: 1rem; background: var(--bg); overflow-y: auto; position: relative; }
+.main::before { content: ''; position: fixed; inset: 0; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100'%3E%3Cpath d='M28 66L0 50V18L28 2l28 16v32z' fill='none' stroke='%23F4B73B' stroke-width='1'/%3E%3Cpath d='M28 100L0 84V52l28-16 28 16v32z' fill='none' stroke='%23F4B73B' stroke-width='1'/%3E%3C/svg%3E"); opacity: 0.12; pointer-events: none; z-index: 0; }
+.main > * { position: relative; z-index: 1; }
 
-/* MAIN WHEEL */
-.main { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 1.5rem; gap: 1.5rem; background: var(--bg); position: relative; overflow: hidden; }
-.main::before { content: ''; position: absolute; inset: 0; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100'%3E%3Cpath d='M28 66L0 50V18L28 2l28 16v32z' fill='none' stroke='%23F4B73B' stroke-width='1'/%3E%3Cpath d='M28 100L0 84V52l28-16 28 16v32z' fill='none' stroke='%23F4B73B' stroke-width='1'/%3E%3C/svg%3E"); opacity: 0.15; pointer-events: none; }
+/* Active list badge */
+.active-badge {
+  width: 100%; max-width: 560px; background: var(--yellow); border: 2px solid var(--gold);
+  border-radius: 12px; padding: 0.45rem 0.9rem;
+  display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;
+  font-size: 0.8rem; font-weight: 800; color: var(--gray);
+}
+.active-badge .ab-name { flex: 1; }
+.active-badge .ab-name span { color: var(--green-dk); }
+.active-badge .ab-counter { font-size: 0.72rem; color: var(--gray-lt); font-weight: 700; }
+.active-badge .ab-counter.low { color: var(--red-dk); }
+.reset-btn { padding: 0.28rem 0.6rem; background: var(--blue); color: white; border: none; border-radius: 7px; font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 0.68rem; cursor: pointer; white-space: nowrap; }
+.reset-btn:hover { background: var(--blue-dk); }
+.reset-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 
-.wheel-container { position: relative; z-index: 1; }
-#wheelCanvas { border-radius: 50%; box-shadow: 0 0 0 8px var(--gold), 0 0 0 12px var(--gold-lt), 0 8px 40px rgba(0,0,0,0.2); display: block; }
-.wheel-pointer { position: absolute; top: -20px; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: 16px solid transparent; border-right: 16px solid transparent; border-top: 36px solid var(--gray); filter: drop-shadow(0 3px 6px rgba(0,0,0,0.3)); z-index: 5; }
-.wheel-pointer::after { content: ''; position: absolute; top: -38px; left: -12px; width: 0; height: 0; border-left: 12px solid transparent; border-right: 12px solid transparent; border-top: 28px solid var(--gold); }
+/* Pool empty */
+.pool-empty { display: none; width: 100%; max-width: 560px; background: #fff3cd; border: 2px solid #ffc107; border-radius: 12px; padding: 0.65rem 1rem; font-size: 0.88rem; font-weight: 700; color: #856404; text-align: center; }
+.pool-empty.visible { display: block; }
 
-.spin-btn { padding: 1rem 3rem; background: var(--green); color: white; border: none; border-radius: 50px; font-family: 'Fredoka One', cursive; font-size: 1.6rem; cursor: pointer; box-shadow: 0 6px 0 var(--green-dk), 0 8px 20px rgba(0,0,0,0.15); transition: all 0.15s; letter-spacing: 0.05em; z-index: 1; position: relative; }
+/* Wheel */
+.wheel-wrap { position: relative; }
+#wheelCanvas { border-radius: 50%; box-shadow: 0 0 0 8px var(--gold), 0 0 0 12px var(--gold-lt), 0 8px 40px rgba(0,0,0,0.18); display: block; }
+.wheel-ptr { position: absolute; top: -20px; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: 16px solid transparent; border-right: 16px solid transparent; border-top: 36px solid var(--gray); filter: drop-shadow(0 3px 6px rgba(0,0,0,0.3)); z-index: 5; }
+.wheel-ptr::after { content: ''; position: absolute; top: -38px; left: -12px; width: 0; height: 0; border-left: 12px solid transparent; border-right: 12px solid transparent; border-top: 28px solid var(--gold); }
+
+.result-box { text-align: center; background: white; border-radius: 18px; padding: 1rem 2rem; border: 3px solid var(--gold); box-shadow: 0 4px 0 var(--gold-lt), 0 6px 20px rgba(0,0,0,0.08); min-width: 280px; }
+.result-label { font-size: 0.65rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gray-lt); margin-bottom: 0.25rem; }
+.result-word { font-family: 'Fredoka One', cursive; font-size: 2rem; color: var(--gray); min-height: 2.4rem; }
+.result-word.winner { color: var(--green-dk); animation: bounce 0.4s ease; }
+@keyframes bounce { 0%,100% { transform: scale(1); } 50% { transform: scale(1.12); } }
+
+/* Spin buttons */
+.wheel-btns { display: flex; gap: 0.75rem; align-items: center; }
+.spin-btn { padding: 0.9rem 2.5rem; background: var(--green); color: white; border: none; border-radius: 50px; font-family: 'Fredoka One', cursive; font-size: 1.5rem; cursor: pointer; box-shadow: 0 6px 0 var(--green-dk); transition: all 0.15s; }
 .spin-btn:hover { background: var(--green-dk); transform: translateY(-2px); }
 .spin-btn:active { transform: translateY(3px); box-shadow: 0 3px 0 var(--green-dk); }
 .spin-btn:disabled { background: #ccc; box-shadow: 0 6px 0 #aaa; cursor: not-allowed; transform: none; }
+.mr-trigger-btn { padding: 0.75rem 1.4rem; background: var(--purple); color: white; border: none; border-radius: 50px; font-family: 'Fredoka One', cursive; font-size: 1.05rem; cursor: pointer; box-shadow: 0 5px 0 var(--purple-dk); transition: all 0.15s; }
+.mr-trigger-btn:hover { background: var(--purple-dk); transform: translateY(-2px); }
+.mr-trigger-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--purple-dk); }
 
-.result-display { position: relative; z-index: 1; text-align: center; background: white; border-radius: 20px; padding: 1.25rem 2rem; border: 3px solid var(--gold); box-shadow: 0 4px 0 var(--gold-lt), 0 8px 24px rgba(0,0,0,0.1); min-width: 300px; }
-.result-label { font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gray-lt); margin-bottom: 0.3rem; }
-.result-word { font-family: 'Fredoka One', cursive; font-size: 2.2rem; color: var(--gray); min-height: 2.8rem; transition: all 0.3s; }
-.result-word.winner { color: var(--green-dk); animation: bounce 0.5s ease; }
-@keyframes bounce { 0%,100% { transform: scale(1); } 50% { transform: scale(1.15); } }
-
-/* ACTIVE LIST BADGE — con botón reset */
-.active-list-badge {
-  position: relative; z-index: 1;
-  background: var(--yellow); border: 2px solid var(--gold); border-radius: 12px;
-  padding: 0.4rem 0.75rem 0.4rem 1rem;
-  font-size: 0.8rem; font-weight: 800; color: var(--gray);
-  text-align: center;
-  display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; justify-content: center;
+/* ══ DIALOGS ══════════════════════════════════════════════════ */
+.dialog-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 200; align-items: center; justify-content: center; }
+.dialog-overlay.open { display: flex; }
+.dialog { background: white; border-radius: 20px; padding: 1.5rem; width: 360px; max-width: 95vw; box-shadow: 0 20px 60px rgba(0,0,0,0.25); border: 3px solid var(--gold); }
+.dialog h3 { font-family: 'Fredoka One', cursive; font-size: 1.2rem; margin-bottom: 1rem; color: var(--gray); }
+.dialog label { display: block; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--gray-lt); margin-bottom: 0.3rem; margin-top: 0.65rem; }
+.dialog label:first-of-type { margin-top: 0; }
+.dialog input, .dialog select, .dialog textarea {
+  width: 100%; padding: 0.55rem 0.75rem; border: 2px solid var(--gold-lt); border-radius: 10px;
+  font-family: 'Nunito', sans-serif; font-size: 0.9rem; outline: none; resize: vertical;
 }
-.active-list-badge span { color: var(--green-dk); }
-.active-list-badge .words-counter { font-size: 0.75rem; color: var(--gray-lt); font-weight: 700; }
-.active-list-badge .words-counter.low { color: #e05555; }
-.reset-btn {
-  padding: 0.3rem 0.75rem; background: #4a90d9; color: white; border: none;
-  border-radius: 8px; font-family: 'Nunito', sans-serif; font-weight: 800;
-  font-size: 0.72rem; cursor: pointer; transition: all 0.15s; white-space: nowrap;
-}
-.reset-btn:hover { background: #357abd; transform: scale(1.05); }
-.reset-btn:active { transform: scale(0.96); }
-.reset-btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+.dialog input:focus, .dialog select:focus, .dialog textarea:focus { border-color: var(--green); }
+.dialog-btns { display: flex; gap: 0.5rem; justify-content: flex-end; margin-top: 1rem; }
+.dialog-row { display: flex; gap: 0.5rem; }
+.dialog-row > * { flex: 1; }
 
-/* Pool agotado */
-.pool-empty-msg {
-  position: relative; z-index: 1;
+/* ══ CSV IMPORT DIALOG ════════════════════════════════════════ */
+.csv-dialog { width: 520px; }
+.csv-format-box {
+  background: #f8f8f8; border: 2px solid #eee; border-radius: 10px;
+  padding: 0.75rem 1rem; font-family: monospace; font-size: 0.78rem;
+  line-height: 1.6; color: #444; white-space: pre; overflow-x: auto;
+  margin-bottom: 0.75rem;
+}
+.csv-format-box .comment { color: #999; }
+.csv-format-box .header { color: var(--purple-dk); font-weight: bold; }
+.csv-preview { margin-top: 0.5rem; }
+.csv-preview-list { max-height: 140px; overflow-y: auto; border: 2px solid var(--gold-lt); border-radius: 10px; }
+.csv-preview-item {
+  display: flex; align-items: center; gap: 0.5rem; padding: 0.35rem 0.6rem;
+  border-bottom: 1px solid var(--gold-lt); font-size: 0.78rem;
+}
+.csv-preview-item:last-child { border-bottom: none; }
+.csv-preview-item .pi-badge { flex-shrink: 0; padding: 0.1rem 0.4rem; border-radius: 6px; font-size: 0.65rem; font-weight: 800; color: white; }
+.csv-preview-item .pi-badge.normal { background: var(--green); }
+.csv-preview-item .pi-badge.masterRound { background: var(--purple); }
+.csv-preview-item .pi-name { flex: 1; font-weight: 700; }
+.csv-preview-item .pi-count { font-size: 0.68rem; color: var(--gray-lt); }
+
+/* ══ MASTER ROUND MODAL — REDESIGNED ═════════════════════════ */
+.mr-modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 300; align-items: center; justify-content: center; backdrop-filter: blur(4px); }
+.mr-modal-overlay.open { display: flex; }
+.mr-modal {
+  background: white; border-radius: 28px; padding: 2rem; width: 520px; max-width: 95vw;
+  box-shadow: 0 30px 80px rgba(139,92,246,0.3); border: 4px solid var(--purple);
+  text-align: center; max-height: 90vh; overflow-y: auto;
+}
+.mr-modal h2 { font-family: 'Fredoka One', cursive; font-size: 1.6rem; color: var(--purple-dk); margin-bottom: 0.25rem; }
+
+/* Phase: spin the wheel */
+.mr-phase { display: none; }
+.mr-phase.active { display: block; }
+
+.mr-grade-select { margin-bottom: 1rem; display: flex; align-items: center; gap: 0.75rem; justify-content: center; flex-wrap: wrap; }
+.mr-grade-select label { font-size: 0.78rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.06em; color: var(--purple); }
+.mr-grade-select select { padding: 0.4rem 0.75rem; border: 2px solid var(--purple); border-radius: 10px; font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 0.9rem; color: var(--purple-dk); outline: none; background: var(--purple-lt); }
+
+.mr-wheel-wrap { position: relative; display: inline-block; margin: 0.5rem auto; }
+.mr-wheel-ptr { position: absolute; top: -18px; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: 13px solid transparent; border-right: 13px solid transparent; border-top: 30px solid var(--purple-dk); z-index: 5; }
+#mrWheelCanvas { border-radius: 50%; box-shadow: 0 0 0 6px var(--purple), 0 0 0 10px #e0d7f5, 0 8px 30px rgba(0,0,0,0.18); display: block; }
+
+.mr-spin-result { font-family: 'Fredoka One', cursive; font-size: 1.6rem; color: var(--purple-dk); min-height: 2rem; margin-top: 0.85rem; }
+.mr-spin-result .mr-list-found { font-size: 0.9rem; color: var(--green-dk); font-family: 'Nunito', sans-serif; font-weight: 800; margin-top: 0.2rem; }
+.mr-spin-result .mr-list-missing { font-size: 0.85rem; color: var(--red-dk); font-family: 'Nunito', sans-serif; font-weight: 700; margin-top: 0.2rem; }
+
+.mr-spin-btn { margin-top: 1.1rem; padding: 0.85rem 2.2rem; background: var(--purple); color: white; border: none; border-radius: 50px; font-family: 'Fredoka One', cursive; font-size: 1.25rem; cursor: pointer; box-shadow: 0 5px 0 var(--purple-dk); transition: all 0.15s; }
+.mr-spin-btn:hover { background: var(--purple-dk); transform: translateY(-2px); }
+.mr-spin-btn:disabled { background: #ccc; box-shadow: 0 5px 0 #aaa; cursor: not-allowed; transform: none; }
+
+/* Spin phase buttons */
+.mr-spin-phase-btns { display: flex; gap: 0.75rem; justify-content: center; margin-top: 1.1rem; flex-wrap: wrap; }
+
+/* Phase: word list view */
+.mr-words-phase-header {
+  background: linear-gradient(135deg, var(--purple), var(--purple-dk));
+  border-radius: 16px; padding: 1rem 1.25rem; margin-bottom: 1.25rem;
+  display: flex; align-items: center; gap: 0.75rem;
+}
+.mr-words-phase-header .mr-number-badge {
+  background: rgba(255,255,255,0.25); border-radius: 12px;
+  padding: 0.5rem 1rem; font-family: 'Fredoka One', cursive; font-size: 2rem; color: white; line-height: 1;
+}
+.mr-words-phase-header .mr-header-info { text-align: left; }
+.mr-words-phase-header .mr-header-info h3 { font-family: 'Fredoka One', cursive; font-size: 1.1rem; color: white; }
+.mr-words-phase-header .mr-header-info p { font-size: 0.78rem; color: rgba(255,255,255,0.8); font-weight: 700; margin-top: 0.15rem; }
+
+.mr-words-grid-modal {
+  display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center;
+  padding: 0.5rem 0 1rem 0;
+}
+.mr-word-chip-modal {
+  background: var(--purple-lt); border: 2px solid #d0b8ff;
+  border-radius: 10px; padding: 0.5rem 1rem;
+  font-family: 'Fredoka One', cursive; font-size: 1.1rem;
+  color: var(--purple-dk); transition: all 0.15s;
+}
+.mr-word-chip-modal:hover { background: #ddd6fe; border-color: var(--purple); }
+
+.mr-no-list-warning {
   background: #fff3cd; border: 2px solid #ffc107; border-radius: 12px;
-  padding: 0.75rem 1.25rem; font-size: 0.9rem; font-weight: 700; color: #856404;
-  text-align: center; display: none;
+  padding: 1rem 1.25rem; color: #856404; font-size: 0.88rem; font-weight: 700;
+  margin-bottom: 1rem; text-align: center;
 }
-.pool-empty-msg.visible { display: block; }
 
-#confettiCanvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 999; }
+.mr-words-phase-btns { display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; margin-top: 0.5rem; }
+
+/* Big action buttons for word list phase */
+.btn-mr-action {
+  padding: 0.7rem 1.3rem; border: none; border-radius: 14px;
+  font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 0.88rem;
+  cursor: pointer; transition: all 0.15s; display: flex; align-items: center; gap: 0.4rem;
+}
+.btn-mr-action:active { transform: scale(0.96); }
+.btn-mr-retry { background: var(--gold); color: white; box-shadow: 0 4px 0 #c8921a; }
+.btn-mr-retry:hover { background: #e0a020; transform: translateY(-1px); }
+.btn-mr-exit { background: var(--red); color: white; box-shadow: 0 4px 0 var(--red-dk); }
+.btn-mr-exit:hover { background: var(--red-dk); transform: translateY(-1px); }
+
+#confettiCanvas { position: fixed; inset: 0; pointer-events: none; z-index: 999; }
+
 ::-webkit-scrollbar { width: 5px; }
-::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: var(--gold-lt); border-radius: 10px; }
 .empty-state { text-align: center; padding: 2rem 1rem; color: var(--gray-lt); font-size: 0.85rem; }
 .empty-state div { font-size: 2rem; margin-bottom: 0.5rem; }
 
 @media (max-width: 768px) {
   .layout { grid-template-columns: 1fr; }
-  .sidebar { max-height: 45vh; }
+  .sidebar { max-height: 50vh; }
 }
 </style>
 </head>
 <body>
 
 <div class="topbar">
-  <a href="/">🐝</a>
+  <span style="font-size:1.3rem">🐝</span>
   <h1><span>CLEVELAND</span> SPELLING BEE — Host</h1>
   <div class="status-pill">
     <div class="status-dot" id="statusDot"></div>
@@ -180,30 +316,35 @@ body { font-family: 'Nunito', sans-serif; background: var(--bg); color: var(--gr
 </div>
 
 <div class="layout">
+
+  <!-- ══ SIDEBAR ══ -->
   <div class="sidebar">
     <div class="sidebar-tabs">
       <button class="tab-btn active" data-tab="lists">📋 Listas</button>
       <button class="tab-btn" data-tab="editor">✏️ Editar</button>
     </div>
 
+    <!-- Lists tab -->
     <div class="tab-panel active" id="tab-lists">
       <div class="panel-header">
-        <h3>🗂️ Mis Listas</h3>
+        <h3>🗂️ Listas</h3>
         <button class="btn btn-green btn-sm" id="newListBtn">+ Nueva</button>
+        <button class="btn btn-gold btn-sm" id="importCsvBtn">⬆ CSV</button>
       </div>
-      <div class="lists-container" id="listsContainer">
-        <div class="empty-state"><div>📋</div>Sin listas todavía.<br>¡Crea tu primera lista!</div>
+      <div class="lists-scroll" id="listsScroll">
+        <div class="empty-state"><div>📋</div>Sin listas.<br>¡Crea o importa!</div>
       </div>
     </div>
 
+    <!-- Editor tab -->
     <div class="tab-panel" id="tab-editor">
       <div class="word-editor">
         <div class="editor-header">
           <span id="editorListName">Selecciona una lista</span>
-          <button class="btn btn-gold btn-sm" id="importCsvBtn">⬆ CSV</button>
+          <button class="btn btn-gold btn-sm" id="addCsvWordsBtn" style="display:none">⬆ CSV</button>
         </div>
         <div class="words-list" id="wordsList">
-          <div class="empty-state"><div>✏️</div>Selecciona una lista<br>para editar palabras.</div>
+          <div class="empty-state"><div>✏️</div>Selecciona una lista para editar.</div>
         </div>
         <div class="add-word-row" id="addWordRow" style="display:none">
           <input type="text" id="newWordInput" placeholder="Agregar palabra..." maxlength="60">
@@ -213,47 +354,179 @@ body { font-family: 'Nunito', sans-serif; background: var(--bg); color: var(--gr
     </div>
   </div>
 
+  <!-- ══ MAIN ══ -->
   <div class="main">
-    <div class="active-list-badge" id="activeListBadge">
-      <span id="badgeText">Sin lista activa — selecciona una</span>
-      <span class="words-counter" id="wordsCounter" style="display:none"></span>
-      <button class="reset-btn" id="resetPoolBtn" style="display:none" title="Reiniciar ruleta — restaura todas las palabras">🔄 Reiniciar ruleta</button>
+
+    <!-- Active list info -->
+    <div class="active-badge" id="activeBadge">
+      <span class="ab-name" id="badgeText">Sin lista activa</span>
+      <span class="ab-counter" id="wordsCounter" style="display:none"></span>
+      <button class="reset-btn" id="resetPoolBtn" style="display:none">🔄 Reiniciar</button>
     </div>
 
-    <div class="pool-empty-msg" id="poolEmptyMsg">
-      🎉 ¡Todas las palabras han sido usadas! Presiona <strong>Reiniciar ruleta</strong> para comenzar de nuevo.
+    <div class="pool-empty" id="poolEmpty">
+      🎉 ¡Todas las palabras han sido usadas! Presiona <strong>Reiniciar</strong> para comenzar de nuevo.
     </div>
 
-    <div class="wheel-container">
-      <div class="wheel-pointer"></div>
-      <canvas id="wheelCanvas" width="520" height="520"></canvas>
+    <!-- Wheel -->
+    <div class="wheel-wrap">
+      <div class="wheel-ptr"></div>
+      <canvas id="wheelCanvas" width="420" height="420"></canvas>
     </div>
-    <div class="result-display">
+
+    <div class="result-box">
       <div class="result-label">Palabra Seleccionada</div>
       <div class="result-word" id="resultWord">—</div>
     </div>
-    <button class="spin-btn" id="spinBtn" disabled>🎯 ¡GIRAR!</button>
+
+    <div class="wheel-btns">
+      <button class="spin-btn" id="spinBtn" disabled>🎯 ¡GIRAR!</button>
+      <button class="mr-trigger-btn" id="masterRoundBtn">⚡ Master Round</button>
+    </div>
+
   </div>
 </div>
 
-<!-- NEW LIST DIALOG -->
+<!-- ══ NEW LIST DIALOG ══ -->
 <div class="dialog-overlay" id="newListDialog">
   <div class="dialog">
     <h3>📋 Nueva Lista</h3>
-    <input type="text" id="newListName" placeholder="Nombre (ej: Ronda 1, Nivel A...)" maxlength="40">
-    <textarea id="newListWords" rows="6" placeholder="Pega las palabras aquí, una por línea o separadas por comas..."></textarea>
+    <label>Tipo de lista</label>
+    <select id="nlType">
+      <option value="normal">Normal (A / B / C)</option>
+      <option value="masterRound">Master Round (1–10)</option>
+    </select>
+    <label>Grado</label>
+    <select id="nlGrade">
+      <option value="1er Grado">1er Grado</option>
+      <option value="2do Grado">2do Grado</option>
+      <option value="3er Grado">3er Grado</option>
+      <option value="4to Grado">4to Grado</option>
+      <option value="5to Grado">5to Grado</option>
+      <option value="6to Grado">6to Grado</option>
+    </select>
+    <div id="nlNormalFields">
+      <label>Nivel</label>
+      <select id="nlLetter">
+        <option value="A">A — Easy</option>
+        <option value="B">B — Medium</option>
+        <option value="C">C — Difficult</option>
+      </select>
+    </div>
+    <div id="nlMrFields" style="display:none">
+      <label>Número de lista (1–10)</label>
+      <input type="number" id="nlNumber" min="1" max="10" placeholder="1">
+    </div>
+    <label>Palabras (una por línea o separadas por coma)</label>
+    <textarea id="nlWords" rows="5" placeholder="apple, banana, cherry…"></textarea>
     <div class="dialog-btns">
       <button class="btn btn-gray" id="cancelListBtn">Cancelar</button>
-      <button class="btn btn-green" id="saveListBtn">Crear Lista</button>
+      <button class="btn btn-green" id="saveListBtn">Crear</button>
     </div>
+  </div>
+</div>
+
+<!-- ══ CSV IMPORT DIALOG ══ -->
+<div class="dialog-overlay" id="csvDialog">
+  <div class="dialog csv-dialog">
+    <h3>⬆ Importar CSV</h3>
+    <p style="font-size:0.8rem;color:var(--gray-lt);margin-bottom:0.75rem;font-weight:600;">
+      El CSV debe tener encabezados. Formato requerido:
+    </p>
+    <div class="csv-format-box"><span class="header">type,grade,letter_or_number,word</span>
+<span class="comment"># type: "normal" o "masterRound"</span>
+<span class="comment"># grade: "1er Grado", "2do Grado", … "6to Grado"</span>
+<span class="comment"># letter_or_number: A/B/C para normal, 1-10 para masterRound</span>
+<span class="comment"># word: la palabra</span>
+<span class="comment"># Una fila por palabra:</span>
+normal,1er Grado,A,apple
+normal,1er Grado,A,banana
+normal,1er Grado,B,elephant
+normal,1er Grado,C,constitution
+masterRound,1er Grado,1,beautiful
+masterRound,1er Grado,1,mystery
+masterRound,1er Grado,2,adventure</div>
+    <label>Selecciona el archivo CSV</label>
+    <input type="file" id="csvFileInput" accept=".csv,.txt" style="border:2px solid var(--gold-lt);padding:0.4rem;">
+    <div class="csv-preview" id="csvPreview" style="display:none">
+      <p style="font-size:0.75rem;font-weight:800;color:var(--gray-lt);margin-bottom:0.4rem;text-transform:uppercase;letter-spacing:0.06em;">Vista previa:</p>
+      <div class="csv-preview-list" id="csvPreviewList"></div>
+    </div>
+    <div class="dialog-btns">
+      <button class="btn btn-gray" id="cancelCsvBtn">Cancelar</button>
+      <button class="btn btn-green" id="importCsvConfirmBtn" disabled>Importar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MASTER ROUND MODAL — NEW FLOW ══ -->
+<div class="mr-modal-overlay" id="mrModal">
+  <div class="mr-modal">
+    <h2>⚡ Master Round</h2>
+
+    <!-- PHASE 1: Spin the wheel to pick a list number -->
+    <div class="mr-phase active" id="mrPhaseSpин">
+      <div class="mr-grade-select">
+        <label>Grado:</label>
+        <select id="mrGradeSelect">
+          <option value="1er Grado">1er Grado</option>
+          <option value="2do Grado">2do Grado</option>
+          <option value="3er Grado">3er Grado</option>
+          <option value="4to Grado">4to Grado</option>
+          <option value="5to Grado">5to Grado</option>
+          <option value="6to Grado">6to Grado</option>
+        </select>
+      </div>
+      <div class="mr-wheel-wrap">
+        <div class="mr-wheel-ptr"></div>
+        <canvas id="mrWheelCanvas" width="300" height="300"></canvas>
+      </div>
+      <div class="mr-spin-result" id="mrSpinResult">—</div>
+      <button class="mr-spin-btn" id="mrSpinBtn">🎲 ¡Girar!</button>
+      <div class="mr-spin-phase-btns">
+        <button class="btn btn-gray" id="mrCancelBtn">Cancelar</button>
+        <button class="btn btn-purple" id="mrVerListaBtn" disabled>📖 Ver Lista de Palabras</button>
+      </div>
+    </div>
+
+    <!-- PHASE 2: Show word list for the selected MR list -->
+    <div class="mr-phase" id="mrPhaseWords">
+      <div class="mr-words-phase-header">
+        <div class="mr-number-badge" id="mrWordsBadgeNumber">—</div>
+        <div class="mr-header-info">
+          <h3 id="mrWordsListName">Lista Master Round</h3>
+          <p id="mrWordsListGrade"></p>
+        </div>
+      </div>
+
+      <div id="mrNoListWarning" class="mr-no-list-warning" style="display:none">
+        ⚠️ No hay lista asignada para este grado y número.<br>
+        Crea la lista correspondiente en el sidebar.
+      </div>
+
+      <div class="mr-words-grid-modal" id="mrWordsGridModal"></div>
+
+      <div class="mr-words-phase-btns">
+        <button class="btn-mr-action btn-mr-retry" id="mrRetryBtn">
+          🎡 Volver a tirar ruleta
+        </button>
+        <button class="btn-mr-action btn-mr-exit" id="mrExitFromWordsBtn">
+          🚪 Salir de Master Round
+        </button>
+      </div>
+    </div>
+
   </div>
 </div>
 
 <canvas id="confettiCanvas"></canvas>
-<input type="file" id="csvFileInput" accept=".csv,.txt" style="display:none">
+<input type="file" id="editorCsvInput" accept=".csv,.txt" style="display:none">
 
 <script>
-// ─── API helpers ──────────────────────────────────────────────
+// ─── GRADOS FIJOS ─────────────────────────────────────────────
+const GRADES = ['1er Grado','2do Grado','3er Grado','4to Grado','5to Grado','6to Grado'];
+
+// ─── API ──────────────────────────────────────────────────────
 async function api(method, path, body) {
   const r = await fetch(path, {
     method,
@@ -264,362 +537,628 @@ async function api(method, path, body) {
 }
 
 // ─── State ────────────────────────────────────────────────────
-let appState = { lists: [], activeListId: null, currentWord: null, spinning: false };
+let appState = {
+  lists: [], activeListId: null, currentWord: null, spinning: false,
+  masterRoundActive: false, masterRoundListId: null,
+  masterRoundWords: [], masterRoundNumber: null, masterRoundGrade: null
+};
 let editingListId = null;
+let pendingCsvData = [];
 
-// ─── Helpers: pool disponible ─────────────────────────────────
+// MR modal local state
+let mrSelectedNum = null;
+let mrSelectedListId = null;
+let mrSelectedWords = [];
+
+// ─── Helpers ──────────────────────────────────────────────────
 function getAvailableWords(list) {
   if (!list) return [];
   const used = new Set(list.usedWords || []);
   return list.words.filter(w => !used.has(w));
 }
 
-// ─── PALETTE ──────────────────────────────────────────────────
-const WHEEL_COLORS = ['#FFD220','#F4B73B','#FFDA89','#B2CC15','#99B71C','#FFD220','#F4B73B','#FFDA89','#B2CC15','#99B71C','#FFD220','#F4B73B'];
-const WHEEL_TEXT_COLORS = ['#606060','#FFFFFF','#606060','#FFFFFF','#FFFFFF','#606060','#FFFFFF','#606060','#FFFFFF','#FFFFFF','#606060','#FFFFFF'];
+function getNormalListsByGrade(grade) {
+  return appState.lists.filter(l => l.type === 'normal' && l.grade === grade)
+    .sort((a, b) => (a.listLetter || '').localeCompare(b.listLetter || ''));
+}
 
-// ─── WHEEL ────────────────────────────────────────────────────
+function getMRListsByGrade(grade) {
+  return appState.lists.filter(l => l.type === 'masterRound' && l.grade === grade)
+    .sort((a, b) => (a.listNumber || 0) - (b.listNumber || 0));
+}
+
+// ─── WHEEL COLORS ─────────────────────────────────────────────
+const WC = ['#FFD220','#F4B73B','#FFDA89','#B2CC15','#99B71C','#FFD220','#F4B73B','#FFDA89','#B2CC15','#99B71C','#FFD220','#F4B73B'];
+const WT = ['#606060','#FFFFFF','#606060','#FFFFFF','#FFFFFF','#606060','#FFFFFF','#606060','#FFFFFF','#FFFFFF','#606060','#FFFFFF'];
+const MR_NUMS   = ['1','2','3','4','5','6','7','8','9','10'];
+const MR_COLORS = ['#8b5cf6','#a78bfa','#7c3aed','#c4b5fd','#6d28d9','#8b5cf6','#a78bfa','#7c3aed','#c4b5fd','#6d28d9'];
+
+// ─── MAIN WHEEL ───────────────────────────────────────────────
 const canvas = document.getElementById('wheelCanvas');
 const ctx = canvas.getContext('2d');
-let currentAngle = 0;
-let isSpinning = false;
+let currentAngle = 0, isSpinning = false;
 
 function drawWheel(words, angle) {
-  const W = canvas.width, H = canvas.height, cx = W/2, cy = H/2, r = W/2 - 4;
-  ctx.clearRect(0, 0, W, H);
-  if (!words || words.length === 0) {
+  const W = canvas.width, cx = W/2, cy = W/2, r = W/2 - 4;
+  ctx.clearRect(0, 0, W, W);
+  if (!words || !words.length) {
     ctx.fillStyle = '#f5f5f5'; ctx.beginPath(); ctx.arc(cx,cy,r,0,Math.PI*2); ctx.fill();
-    ctx.strokeStyle = '#ddd'; ctx.lineWidth = 3; ctx.stroke();
-    ctx.fillStyle = '#aaa'; ctx.font = 'bold 16px Nunito, sans-serif'; ctx.textAlign = 'center';
+    ctx.fillStyle = '#aaa'; ctx.font = 'bold 14px Nunito'; ctx.textAlign = 'center';
     ctx.fillText('Sin palabras disponibles', cx, cy - 8);
     ctx.fillText('Reinicia la ruleta →', cx, cy + 14);
     return;
   }
-
-  const n = words.length;
-  const sliceAngle = (Math.PI * 2) / n;
-
-  // Tamaño de fuente: mínimo 11px para que siempre sea legible
-  const fontSize = n > 24 ? 12 : n > 18 ? 13 : n > 12 ? 14 : n > 8 ? 15 : n > 4 ? 17 : 20;
-
-  // Ancho máximo disponible por rebanada en el punto de texto (arco a 80% del radio)
-  // Se usa para truncar dinámicamente según el espacio real
-  const textRadius = r * 0.82; // texto más cerca del borde
-  const innerPad = r * 0.22;   // espacio libre cerca del centro
-
-  words.forEach((word, i) => {
-    const startAngle = angle + i * sliceAngle;
-    const endAngle   = startAngle + sliceAngle;
-    const midAngle   = startAngle + sliceAngle / 2;
-
-    // Slice
-    ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, r, startAngle, endAngle); ctx.closePath();
-    ctx.fillStyle = WHEEL_COLORS[i % WHEEL_COLORS.length]; ctx.fill();
+  const n = words.length, slice = (Math.PI*2)/n;
+  const fs = n>24?11:n>18?12:n>12?13:n>8?14:n>4?16:18;
+  const tr = r*0.82, ip = r*0.22;
+  words.forEach((w,i) => {
+    const sa = angle+i*slice, ea = sa+slice, ma = sa+slice/2;
+    ctx.beginPath(); ctx.moveTo(cx,cy); ctx.arc(cx,cy,r,sa,ea); ctx.closePath();
+    ctx.fillStyle = WC[i%WC.length]; ctx.fill();
     ctx.strokeStyle = 'rgba(255,255,255,0.7)'; ctx.lineWidth = 2; ctx.stroke();
-
-    // Texto
-    ctx.save();
-    ctx.translate(cx, cy);
-    ctx.rotate(midAngle);
-
-    ctx.fillStyle = WHEEL_TEXT_COLORS[i % WHEEL_TEXT_COLORS.length];
-    ctx.font = `800 ${fontSize}px Nunito, sans-serif`;
-    ctx.textAlign = 'right';
-    ctx.shadowColor = 'rgba(0,0,0,0.25)';
-    ctx.shadowBlur = 3;
-
-    // Calcular cuántos caracteres caben en el espacio disponible (radio - zona centro)
-    const availableWidth = textRadius - innerPad;
-    let label = word;
-    // Reducir label hasta que quepa
-    while (label.length > 1 && ctx.measureText(label).width > availableWidth) {
-      label = label.slice(0, -1);
-    }
-    if (label.length < word.length) label = label.slice(0, -1) + '…';
-
-    ctx.fillText(label, textRadius, fontSize * 0.36);
-    ctx.restore();
+    ctx.save(); ctx.translate(cx,cy); ctx.rotate(ma);
+    ctx.fillStyle = WT[i%WT.length]; ctx.font = `800 ${fs}px Nunito`; ctx.textAlign = 'right';
+    ctx.shadowColor='rgba(0,0,0,0.2)'; ctx.shadowBlur=3;
+    let lbl = w;
+    while (lbl.length>1 && ctx.measureText(lbl).width > tr-ip) lbl = lbl.slice(0,-1);
+    if (lbl.length<w.length) lbl = lbl.slice(0,-1)+'…';
+    ctx.fillText(lbl, tr, fs*0.36); ctx.restore();
   });
-
-  // Centro decorativo
-  ctx.beginPath(); ctx.arc(cx, cy, 24, 0, Math.PI*2); ctx.fillStyle = '#606060'; ctx.fill();
-  ctx.beginPath(); ctx.arc(cx, cy, 17, 0, Math.PI*2); ctx.fillStyle = '#FFD220'; ctx.fill();
-  ctx.beginPath(); ctx.arc(cx, cy, 9,  0, Math.PI*2); ctx.fillStyle = '#606060'; ctx.fill();
+  ctx.beginPath(); ctx.arc(cx,cy,22,0,Math.PI*2); ctx.fillStyle='#606060'; ctx.fill();
+  ctx.beginPath(); ctx.arc(cx,cy,14,0,Math.PI*2); ctx.fillStyle='#FFD220'; ctx.fill();
+  ctx.beginPath(); ctx.arc(cx,cy,7 ,0,Math.PI*2); ctx.fillStyle='#606060'; ctx.fill();
 }
 
-function spinWheel(words, callback) {
-  if (isSpinning || !words || words.length === 0) return;
+function spinWheel(words, cb) {
+  if (isSpinning||!words||!words.length) return;
   isSpinning = true;
-  const winnerIndex = Math.floor(Math.random() * words.length);
-  const sliceAngle = (Math.PI * 2) / words.length;
-  const extraSpins = (5 + Math.random() * 4) * Math.PI * 2;
-  const targetSliceCenter = -Math.PI/2 - (winnerIndex * sliceAngle + sliceAngle/2);
-  const targetAngle = currentAngle + extraSpins + (targetSliceCenter - currentAngle % (Math.PI*2) + Math.PI*2*10) % (Math.PI*2);
-  const startAngle = currentAngle, duration = 4000 + Math.random() * 1500, startTime = performance.now();
-  function easeOut(t) { return 1 - Math.pow(1 - t, 4); }
-  function animate(now) {
-    const progress = Math.min((now - startTime) / duration, 1);
-    currentAngle = startAngle + (targetAngle - startAngle) * easeOut(progress);
-    drawWheel(words, currentAngle);
-    if (progress < 1) requestAnimationFrame(animate);
-    else { currentAngle = targetAngle; isSpinning = false; callback(words[winnerIndex]); }
-  }
-  requestAnimationFrame(animate);
+  const wi = Math.floor(Math.random()*words.length);
+  const slice = (Math.PI*2)/words.length;
+  const extra = (5+Math.random()*4)*Math.PI*2;
+  const tgt = -Math.PI/2-(wi*slice+slice/2);
+  const targetAngle = currentAngle + extra + (tgt - currentAngle%(Math.PI*2) + Math.PI*2*10)%(Math.PI*2);
+  const start = currentAngle, dur = 4000+Math.random()*1500, t0 = performance.now();
+  const ease = t => 1-Math.pow(1-t,4);
+  (function anim(now) {
+    const p = Math.min((now-t0)/dur,1);
+    currentAngle = start+(targetAngle-start)*ease(p);
+    drawWheel(words,currentAngle);
+    if (p<1) requestAnimationFrame(anim);
+    else { currentAngle=targetAngle; isSpinning=false; cb(words[wi]); }
+  })(performance.now());
+}
+
+// ─── MR WHEEL ─────────────────────────────────────────────────
+const mrCanvas = document.getElementById('mrWheelCanvas');
+const mrCtx = mrCanvas.getContext('2d');
+let mrAngle = 0, mrSpinning = false;
+
+function drawMRWheel(angle) {
+  const W = mrCanvas.width, cx=W/2, cy=W/2, r=W/2-4;
+  mrCtx.clearRect(0,0,W,W);
+  const n = MR_NUMS.length, slice = (Math.PI*2)/n;
+  MR_NUMS.forEach((num,i) => {
+    const sa=angle+i*slice, ea=sa+slice, ma=sa+slice/2;
+    mrCtx.beginPath(); mrCtx.moveTo(cx,cy); mrCtx.arc(cx,cy,r,sa,ea); mrCtx.closePath();
+    mrCtx.fillStyle=MR_COLORS[i%MR_COLORS.length]; mrCtx.fill();
+    mrCtx.strokeStyle='rgba(255,255,255,0.8)'; mrCtx.lineWidth=2; mrCtx.stroke();
+    const tx = cx + Math.cos(ma) * r * 0.65;
+    const ty = cy + Math.sin(ma) * r * 0.65;
+    mrCtx.save();
+    mrCtx.translate(tx, ty);
+    mrCtx.rotate(ma + Math.PI/2);
+    mrCtx.fillStyle='white'; mrCtx.font='900 18px Fredoka One,cursive'; mrCtx.textAlign='center'; mrCtx.textBaseline='middle';
+    mrCtx.shadowColor='rgba(0,0,0,0.4)'; mrCtx.shadowBlur=3;
+    mrCtx.fillText(num, 0, 0);
+    mrCtx.restore();
+  });
+  mrCtx.beginPath(); mrCtx.arc(cx,cy,14,0,Math.PI*2); mrCtx.fillStyle='#5b21b6'; mrCtx.fill();
+  mrCtx.beginPath(); mrCtx.arc(cx,cy,6 ,0,Math.PI*2); mrCtx.fillStyle='#ede9fe'; mrCtx.fill();
+}
+
+function spinMRWheel(cb) {
+  if (mrSpinning) return;
+  mrSpinning = true;
+  const n = MR_NUMS.length;
+  const slice = (Math.PI*2) / n;
+  const extraSpins = (6 + Math.random() * 4) * Math.PI * 2;
+  const randomOffset = Math.random() * Math.PI * 2;
+  const targetAngle = mrAngle + extraSpins + randomOffset;
+  const start = mrAngle, dur = 3500 + Math.random()*1000, t0 = performance.now();
+  const ease = t => 1 - Math.pow(1-t, 4);
+  (function anim(now) {
+    const p = Math.min((now-t0)/dur, 1);
+    mrAngle = start + (targetAngle-start)*ease(p);
+    drawMRWheel(mrAngle);
+    if (p < 1) {
+      requestAnimationFrame(anim);
+    } else {
+      mrAngle = targetAngle;
+      mrSpinning = false;
+      const norm = ((mrAngle % (Math.PI*2)) + Math.PI*2) % (Math.PI*2);
+      const pointer = Math.PI * 3/2;
+      let wi = 0;
+      for (let i = 0; i < n; i++) {
+        const s = ((norm + i*slice) % (Math.PI*2) + Math.PI*2) % (Math.PI*2);
+        const e = ((norm + (i+1)*slice) % (Math.PI*2) + Math.PI*2) % (Math.PI*2);
+        if (s < e ? (pointer >= s && pointer < e) : (pointer >= s || pointer < e)) {
+          wi = i; break;
+        }
+      }
+      cb(parseInt(MR_NUMS[wi]));
+    }
+  })(performance.now());
 }
 
 // ─── CONFETTI ─────────────────────────────────────────────────
-const confettiCanvas = document.getElementById('confettiCanvas');
-const cctx = confettiCanvas.getContext('2d');
-let confettiParts = [];
-function launchConfetti() {
-  confettiCanvas.width = window.innerWidth; confettiCanvas.height = window.innerHeight;
-  confettiParts = Array.from({length: 120}, () => ({
-    x: Math.random() * confettiCanvas.width, y: -20 - Math.random() * 80,
-    vx: (Math.random() - 0.5) * 4, vy: 2 + Math.random() * 4,
-    color: ['#FFD220','#F4B73B','#B2CC15','#FFFFFF','#99B71C','#FFDA89'][Math.floor(Math.random()*6)],
-    size: 6 + Math.random() * 8, rot: Math.random() * Math.PI * 2, rotV: (Math.random() - 0.5) * 0.15
+const cCanvas = document.getElementById('confettiCanvas');
+const cCtx = cCanvas.getContext('2d');
+function launchConfetti(colors) {
+  const cols = colors||['#FFD220','#F4B73B','#B2CC15','#FFFFFF','#99B71C','#FFDA89'];
+  cCanvas.width=window.innerWidth; cCanvas.height=window.innerHeight;
+  let parts=Array.from({length:100},()=>({
+    x:Math.random()*cCanvas.width, y:-20-Math.random()*80,
+    vx:(Math.random()-0.5)*4, vy:2+Math.random()*4,
+    color:cols[Math.floor(Math.random()*cols.length)],
+    size:6+Math.random()*8, rot:Math.random()*Math.PI*2, rotV:(Math.random()-0.5)*0.15
   }));
   (function anim() {
-    cctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
-    confettiParts.forEach(p => {
-      p.x += p.vx; p.y += p.vy; p.vy += 0.08; p.rot += p.rotV;
-      cctx.save(); cctx.translate(p.x, p.y); cctx.rotate(p.rot);
-      cctx.fillStyle = p.color; cctx.fillRect(-p.size/2, -p.size/4, p.size, p.size/2);
-      cctx.restore();
+    cCtx.clearRect(0,0,cCanvas.width,cCanvas.height);
+    parts.forEach(p=>{
+      p.x+=p.vx; p.y+=p.vy; p.vy+=0.08; p.rot+=p.rotV;
+      cCtx.save(); cCtx.translate(p.x,p.y); cCtx.rotate(p.rot);
+      cCtx.fillStyle=p.color; cCtx.fillRect(-p.size/2,-p.size/4,p.size,p.size/2); cCtx.restore();
     });
-    confettiParts = confettiParts.filter(p => p.y < confettiCanvas.height + 50);
-    if (confettiParts.length > 0) requestAnimationFrame(anim);
-    else cctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+    parts=parts.filter(p=>p.y<cCanvas.height+50);
+    if(parts.length) requestAnimationFrame(anim);
   })();
 }
 
-// ─── RENDER ───────────────────────────────────────────────────
+// ─── RENDER SIDEBAR ───────────────────────────────────────────
 function renderLists() {
-  const c = document.getElementById('listsContainer');
-  if (!appState.lists.length) {
-    c.innerHTML = `<div class="empty-state"><div>📋</div>Sin listas.<br>¡Crea la primera!</div>`; return;
+  const scroll = document.getElementById('listsScroll');
+  const gradesWithLists = GRADES.filter(grade =>
+    appState.lists.some(l => l.grade === grade)
+  );
+  if (!gradesWithLists.length) {
+    scroll.innerHTML = `<div class="empty-state"><div>📋</div>Sin listas.<br>¡Crea o importa!</div>`;
+    return;
   }
-  c.innerHTML = appState.lists.map(l => {
-    const usedCount = (l.usedWords || []).length;
-    const hasUsed = usedCount > 0;
+  scroll.innerHTML = gradesWithLists.map(grade => {
+    const normals = getNormalListsByGrade(grade);
+    const mrLists = getMRListsByGrade(grade);
+    const normalRows = normals.map(l => listRow(l)).join('');
+    const mrRows = mrLists.map(l => listRow(l)).join('');
     return `
-    <div class="list-item ${l.id === appState.activeListId ? 'active-list' : ''} ${hasUsed ? 'has-used' : ''}">
-      <span class="list-name">${esc(l.name)}</span>
-      <span class="list-count">${l.words.length}p</span>
-      ${hasUsed ? `<span class="list-used-count">${usedCount} usadas</span>` : ''}
-      <div class="list-actions">
-        <button class="btn btn-gold btn-sm" onclick="activateList('${l.id}')">▶</button>
-        <button class="btn btn-gray btn-sm" onclick="editList('${l.id}')">✏️</button>
-        <button class="btn btn-red btn-sm" onclick="deleteList('${l.id}')">🗑</button>
+    <div class="grade-group" data-grade="${esc(grade)}">
+      <div class="grade-header" onclick="toggleGrade('${esc(grade)}')">
+        🏫 ${esc(grade)}
+        <span class="grade-toggle">▼</span>
+      </div>
+      <div class="grade-body">
+        ${normals.length ? `<div class="list-section-label">📚 Listas normales</div>${normalRows}` : ''}
+        ${mrLists.length ? `<div class="list-section-label">⚡ Master Round</div>${mrRows}` : ''}
+        ${!normals.length && !mrLists.length ? '<div style="padding:0.5rem 1rem;font-size:0.8rem;color:#aaa;">Sin listas</div>' : ''}
       </div>
     </div>`;
   }).join('');
 }
 
+function listRow(l) {
+  const usedCount = (l.usedWords||[]).length;
+  const isActive = l.id === appState.activeListId;
+  const isMR = l.type === 'masterRound';
+  const badgeClass = isMR ? 'MR' : (l.listLetter||'A');
+  const badgeLabel = isMR ? `${l.listNumber||'?'}` : (l.listLetter||'?');
+  return `
+  <div class="list-row ${isActive?'active-list':''} ${usedCount>0?'has-used':''}" id="lr-${l.id}">
+    <span class="list-badge ${badgeClass}">${esc(badgeLabel)}</span>
+    <span class="list-row-name">${esc(l.name)}</span>
+    <span class="list-row-count">${l.words.length}p</span>
+    ${usedCount>0?`<span class="list-row-used">${usedCount}✓</span>`:''}
+    <div class="list-row-actions">
+      ${!isMR ? `<button class="btn btn-gold btn-sm" onclick="activateList('${l.id}',event)" title="Activar">▶</button>` : ''}
+      <button class="btn btn-gray btn-sm" onclick="editList('${l.id}',event)" title="Editar">✏️</button>
+      <button class="btn btn-red btn-sm" onclick="deleteList('${l.id}',event)" title="Eliminar">🗑</button>
+    </div>
+  </div>`;
+}
+
+function toggleGrade(grade) {
+  const el = document.querySelector(`.grade-group[data-grade="${grade}"]`);
+  if (el) el.classList.toggle('collapsed');
+}
+
+// ─── RENDER EDITOR ────────────────────────────────────────────
 function renderEditor() {
   const wl = document.getElementById('wordsList');
   const en = document.getElementById('editorListName');
   const ar = document.getElementById('addWordRow');
+  const cb = document.getElementById('addCsvWordsBtn');
   if (!editingListId) {
-    wl.innerHTML = `<div class="empty-state"><div>✏️</div>Selecciona una lista.</div>`;
-    en.textContent = 'Selecciona una lista'; ar.style.display = 'none'; return;
+    wl.innerHTML=`<div class="empty-state"><div>✏️</div>Selecciona una lista.</div>`;
+    en.textContent='Selecciona una lista'; ar.style.display='none'; cb.style.display='none'; return;
   }
-  const list = appState.lists.find(l => l.id === editingListId);
-  if (!list) { editingListId = null; renderEditor(); return; }
-  const usedSet = new Set(list.usedWords || []);
-  en.textContent = `✏️ ${list.name}`; ar.style.display = 'flex';
-  if (!list.words.length) { wl.innerHTML = `<div class="empty-state"><div>💬</div>Sin palabras.<br>¡Agrega abajo!</div>`; return; }
-  wl.innerHTML = list.words.map((w, i) => `
-    <span class="word-tag ${usedSet.has(w) ? 'used' : ''}">${esc(w)}<button onclick="removeWord('${list.id}',${i})">✕</button></span>`).join('');
+  const list = appState.lists.find(l=>l.id===editingListId);
+  if (!list) { editingListId=null; renderEditor(); return; }
+  const usedSet = new Set(list.usedWords||[]);
+  en.textContent = `${list.name}`;
+  ar.style.display='flex'; cb.style.display='inline-block';
+  if (!list.words.length) { wl.innerHTML=`<div class="empty-state"><div>💬</div>Sin palabras.<br>¡Agrega abajo!</div>`; return; }
+  wl.innerHTML = list.words.map((w,i) => `
+    <span class="word-tag ${usedSet.has(w)?'used':''}">${esc(w)}<button onclick="removeWord('${list.id}',${i})">✕</button></span>`).join('');
 }
 
+// ─── RENDER WHEEL AREA ────────────────────────────────────────
 function renderWheel() {
-  const activeList = appState.lists.find(l => l.id === appState.activeListId);
-  const availableWords = getAvailableWords(activeList);
-  const totalWords = activeList ? activeList.words.length : 0;
-  const usedCount = activeList ? (activeList.usedWords || []).length : 0;
-  const remaining = availableWords.length;
-  const poolEmpty = activeList && remaining === 0 && totalWords > 0;
+  const activeList = appState.lists.find(l=>l.id===appState.activeListId);
+  const avail = getAvailableWords(activeList);
+  const total = activeList ? activeList.words.length : 0;
+  const used  = activeList ? (activeList.usedWords||[]).length : 0;
+  const remaining = avail.length;
+  const poolEmpty = activeList && remaining===0 && total>0;
 
-  // Botón girar — necesita al menos 2 palabras disponibles
-  document.getElementById('spinBtn').disabled = remaining < 2 || isSpinning;
+  document.getElementById('spinBtn').disabled = remaining<2 || isSpinning;
 
-  // Badge de lista activa
-  const badgeText = document.getElementById('badgeText');
-  const wordsCounter = document.getElementById('wordsCounter');
-  const resetPoolBtn = document.getElementById('resetPoolBtn');
-  const poolEmptyMsg = document.getElementById('poolEmptyMsg');
+  const bt = document.getElementById('badgeText');
+  const wc = document.getElementById('wordsCounter');
+  const rp = document.getElementById('resetPoolBtn');
+  const pe = document.getElementById('poolEmpty');
 
   if (activeList) {
-    badgeText.innerHTML = `Lista activa: <span>${esc(activeList.name)}</span>`;
-    wordsCounter.style.display = 'inline';
-    wordsCounter.textContent = `${remaining} de ${totalWords} disponibles`;
-    wordsCounter.className = 'words-counter' + (remaining <= 3 && remaining > 0 ? ' low' : '');
-    resetPoolBtn.style.display = 'inline-block';
-    resetPoolBtn.disabled = usedCount === 0;
-    poolEmptyMsg.className = 'pool-empty-msg' + (poolEmpty ? ' visible' : '');
+    bt.innerHTML = `Lista: <span>${esc(activeList.name)}</span>`;
+    wc.style.display='inline';
+    wc.textContent=`${remaining} de ${total} disponibles`;
+    wc.className='ab-counter'+(remaining<=3&&remaining>0?' low':'');
+    rp.style.display='inline-block';
+    rp.disabled = used===0;
+    pe.className='pool-empty'+(poolEmpty?' visible':'');
   } else {
-    badgeText.textContent = 'Sin lista activa — selecciona una';
-    wordsCounter.style.display = 'none';
-    resetPoolBtn.style.display = 'none';
-    poolEmptyMsg.className = 'pool-empty-msg';
+    bt.textContent='Sin lista activa — selecciona una';
+    wc.style.display='none'; rp.style.display='none';
+    pe.className='pool-empty';
   }
 
-  // Palabra actual
   const rw = document.getElementById('resultWord');
-  if (appState.currentWord) { rw.textContent = appState.currentWord; rw.className = 'result-word winner'; }
-  else { rw.textContent = '—'; rw.className = 'result-word'; }
+  if (appState.currentWord) {
+    rw.textContent=appState.currentWord;
+    rw.className='result-word winner';
+  } else { rw.textContent='—'; rw.className='result-word'; }
 
-  // Dibujar rueda con palabras disponibles
-  drawWheel(availableWords, currentAngle);
+  drawWheel(avail, currentAngle);
 }
 
 function render() { renderLists(); renderEditor(); renderWheel(); }
 
 // ─── ACTIONS ──────────────────────────────────────────────────
-async function activateList(id) {
+async function activateList(id, e) {
+  e && e.stopPropagation();
   await api('POST', `/api/lists/${id}/activate`);
 }
-async function editList(id) {
+async function editList(id, e) {
+  e && e.stopPropagation();
   editingListId = id;
-  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
   document.querySelector('[data-tab="editor"]').classList.add('active');
   document.getElementById('tab-editor').classList.add('active');
   renderEditor();
 }
-async function deleteList(id) {
+async function deleteList(id, e) {
+  e && e.stopPropagation();
   if (!confirm('¿Eliminar esta lista?')) return;
-  if (editingListId === id) editingListId = null;
+  if (editingListId===id) editingListId=null;
   await api('DELETE', `/api/lists/${id}`);
 }
 async function removeWord(listId, index) {
-  const list = appState.lists.find(l => l.id === listId);
-  if (!list) return;
-  const words = [...list.words];
-  words.splice(index, 1);
+  const list=appState.lists.find(l=>l.id===listId); if(!list) return;
+  const words=[...list.words]; words.splice(index,1);
   await api('PUT', `/api/lists/${listId}`, { words });
 }
 async function addWord(word) {
   if (!editingListId) return;
-  const list = appState.lists.find(l => l.id === editingListId);
-  if (!list) return;
-  const w = word.trim();
-  if (!w || list.words.includes(w)) return;
-  await api('PUT', `/api/lists/${editingListId}`, { words: [...list.words, w] });
+  const list=appState.lists.find(l=>l.id===editingListId); if(!list) return;
+  const w=word.trim();
+  if(!w||list.words.includes(w)) return;
+  await api('PUT', `/api/lists/${editingListId}`, { words:[...list.words, w] });
 }
 async function resetPool() {
   if (!appState.activeListId) return;
-  if (!confirm('¿Reiniciar la ruleta? Todas las palabras vuelven al pool.')) return;
+  if (!confirm('¿Reiniciar la ruleta?')) return;
   await api('POST', `/api/lists/${appState.activeListId}/reset`);
 }
 
-// ─── EVENTS ───────────────────────────────────────────────────
-document.querySelectorAll('.tab-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    const tab = btn.dataset.tab;
-    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+// ─── NEW LIST DIALOG ──────────────────────────────────────────
+document.getElementById('nlType').addEventListener('change', function() {
+  document.getElementById('nlNormalFields').style.display = this.value==='normal' ? 'block' : 'none';
+  document.getElementById('nlMrFields').style.display     = this.value==='masterRound' ? 'block' : 'none';
+});
+document.getElementById('newListBtn').addEventListener('click', () => {
+  document.getElementById('nlType').value='normal';
+  document.getElementById('nlGrade').value='1er Grado';
+  document.getElementById('nlLetter').value='A';
+  document.getElementById('nlNumber').value='';
+  document.getElementById('nlWords').value='';
+  document.getElementById('nlNormalFields').style.display='block';
+  document.getElementById('nlMrFields').style.display='none';
+  document.getElementById('newListDialog').classList.add('open');
+});
+document.getElementById('cancelListBtn').addEventListener('click', () => document.getElementById('newListDialog').classList.remove('open'));
+document.getElementById('saveListBtn').addEventListener('click', async () => {
+  const type   = document.getElementById('nlType').value;
+  const grade  = document.getElementById('nlGrade').value;
+  const letter = document.getElementById('nlLetter').value;
+  const number = parseInt(document.getElementById('nlNumber').value);
+  const words  = document.getElementById('nlWords').value.split(/[\n,]+/).map(w=>w.trim()).filter(w=>w.length>0);
+  if (!grade) { alert('Selecciona el grado'); return; }
+  if (type==='masterRound' && (!number||number<1||number>10)) { alert('Número debe ser entre 1 y 10'); return; }
+
+  const name = type==='normal'
+    ? `${grade} — List ${letter}`
+    : `${grade} — MR ${number}`;
+
+  await api('POST', '/api/lists', { name, words, type, grade,
+    listLetter: type==='normal' ? letter : null,
+    listNumber: type==='masterRound' ? number : null
+  });
+  document.getElementById('newListDialog').classList.remove('open');
+});
+
+// ─── CSV IMPORT ───────────────────────────────────────────────
+function parseCSV(text) {
+  const lines = text.split(/\r?\n/).map(l=>l.trim()).filter(l=>l.length>0);
+  if (!lines.length) return [];
+  const dataLines = lines.filter(l => !l.startsWith('#'));
+  if (!dataLines.length) return [];
+  const firstLower = dataLines[0].toLowerCase();
+  const start = firstLower.includes('type') && firstLower.includes('grade') ? 1 : 0;
+
+  const groups = {};
+  for (let i = start; i < dataLines.length; i++) {
+    const cols = dataLines[i].split(',').map(c=>c.trim().replace(/^"|"$/g,''));
+    if (cols.length < 4) continue;
+    const [type, grade, letterOrNum, word] = cols;
+    if (!type || !grade || !letterOrNum || !word) continue;
+    const key = `${type}|${grade}|${letterOrNum}`;
+    if (!groups[key]) groups[key] = { type, grade, letterOrNum, words: [] };
+    groups[key].words.push(word);
+  }
+
+  return Object.values(groups).map(g => {
+    const isNormal = g.type === 'normal';
+    const letter   = isNormal ? g.letterOrNum.toUpperCase() : null;
+    const number   = isNormal ? null : parseInt(g.letterOrNum);
+    const name     = isNormal
+      ? `${g.grade} — List ${letter}`
+      : `${g.grade} — MR ${number}`;
+    return { type: g.type, grade: g.grade, listLetter: letter, listNumber: number, name, words: g.words };
+  });
+}
+
+document.getElementById('importCsvBtn').addEventListener('click', () => {
+  document.getElementById('csvFileInput').value='';
+  document.getElementById('csvPreview').style.display='none';
+  document.getElementById('importCsvConfirmBtn').disabled=true;
+  pendingCsvData=[];
+  document.getElementById('csvDialog').classList.add('open');
+});
+document.getElementById('cancelCsvBtn').addEventListener('click', () => document.getElementById('csvDialog').classList.remove('open'));
+
+document.getElementById('csvFileInput').addEventListener('change', e => {
+  const file=e.target.files[0]; if(!file) return;
+  const reader=new FileReader();
+  reader.onload = ev => {
+    pendingCsvData = parseCSV(ev.target.result);
+    const previewEl = document.getElementById('csvPreviewList');
+    const preview   = document.getElementById('csvPreview');
+    if (!pendingCsvData.length) {
+      previewEl.innerHTML='<div style="padding:0.5rem;color:#e00;font-size:0.8rem;">No se encontraron datos válidos.</div>';
+      document.getElementById('importCsvConfirmBtn').disabled=true;
+    } else {
+      previewEl.innerHTML = pendingCsvData.map(l=>`
+        <div class="csv-preview-item">
+          <span class="pi-badge ${l.type}">${l.type==='normal'?`List ${l.listLetter}`:`MR ${l.listNumber}`}</span>
+          <span class="pi-name">${esc(l.name)}</span>
+          <span class="pi-count">${l.words.length} palabras</span>
+        </div>`).join('');
+      document.getElementById('importCsvConfirmBtn').disabled=false;
+    }
+    preview.style.display='block';
+  };
+  reader.readAsText(file);
+});
+
+document.getElementById('importCsvConfirmBtn').addEventListener('click', async () => {
+  if (!pendingCsvData.length) return;
+  const result = await api('POST', '/api/lists/bulk', { lists: pendingCsvData });
+  document.getElementById('csvDialog').classList.remove('open');
+  if (result.ok) alert(`✅ Importadas ${result.created.length} listas correctamente.`);
+});
+
+// Add words to existing list via CSV (in editor)
+document.getElementById('addCsvWordsBtn').addEventListener('click', () => document.getElementById('editorCsvInput').click());
+document.getElementById('editorCsvInput').addEventListener('change', async e => {
+  const file=e.target.files[0]; if(!file||!editingListId) return;
+  const reader=new FileReader();
+  reader.onload=async ev=>{
+    const words=ev.target.result.split(/[\n,\r]+/).map(w=>w.trim().replace(/"/g,'')).filter(w=>w.length>0);
+    const list=appState.lists.find(l=>l.id===editingListId); if(!list) return;
+    const merged=[...new Set([...list.words,...words])];
+    await api('PUT',`/api/lists/${editingListId}`,{words:merged});
+  };
+  reader.readAsText(file); e.target.value='';
+});
+
+// ─── SIDEBAR TABS ─────────────────────────────────────────────
+document.querySelectorAll('.tab-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const tab=btn.dataset.tab;
+    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
     btn.classList.add('active');
     document.getElementById(`tab-${tab}`).classList.add('active');
-    if (tab === 'editor') renderEditor();
+    if(tab==='editor') renderEditor();
   });
 });
 
-document.getElementById('newListBtn').addEventListener('click', () => {
-  document.getElementById('newListName').value = '';
-  document.getElementById('newListWords').value = '';
-  document.getElementById('newListDialog').classList.add('open');
-  document.getElementById('newListName').focus();
-});
-document.getElementById('cancelListBtn').addEventListener('click', () => {
-  document.getElementById('newListDialog').classList.remove('open');
-});
-document.getElementById('newListDialog').addEventListener('click', e => {
-  if (e.target === document.getElementById('newListDialog')) document.getElementById('newListDialog').classList.remove('open');
-});
-document.getElementById('saveListBtn').addEventListener('click', async () => {
-  const name = document.getElementById('newListName').value.trim();
-  if (!name) { document.getElementById('newListName').focus(); return; }
-  const rawWords = document.getElementById('newListWords').value;
-  const words = rawWords.split(/[\n,]+/).map(w => w.trim()).filter(w => w.length > 0);
-  await api('POST', '/api/lists', { name, words });
-  document.getElementById('newListDialog').classList.remove('open');
-});
-
-document.getElementById('addWordBtn').addEventListener('click', () => {
-  addWord(document.getElementById('newWordInput').value);
-  document.getElementById('newWordInput').value = '';
-  document.getElementById('newWordInput').focus();
-});
-document.getElementById('newWordInput').addEventListener('keydown', e => {
-  if (e.key === 'Enter') { addWord(e.target.value); e.target.value = ''; }
-});
-
-document.getElementById('importCsvBtn').addEventListener('click', () => document.getElementById('csvFileInput').click());
-document.getElementById('csvFileInput').addEventListener('change', async e => {
-  const file = e.target.files[0]; if (!file || !editingListId) return;
-  const reader = new FileReader();
-  reader.onload = async ev => {
-    const words = ev.target.result.split(/[\n,\r]+/).map(w => w.trim().replace(/"/g,'')).filter(w => w.length > 0);
-    const list = appState.lists.find(l => l.id === editingListId); if (!list) return;
-    const merged = [...new Set([...list.words, ...words])];
-    await api('PUT', `/api/lists/${editingListId}`, { words: merged });
-  };
-  reader.readAsText(file); e.target.value = '';
-});
-
+document.getElementById('addWordBtn').addEventListener('click',()=>{ addWord(document.getElementById('newWordInput').value); document.getElementById('newWordInput').value=''; document.getElementById('newWordInput').focus(); });
+document.getElementById('newWordInput').addEventListener('keydown',e=>{ if(e.key==='Enter'){addWord(e.target.value);e.target.value='';} });
 document.getElementById('resetPoolBtn').addEventListener('click', resetPool);
 
+// ─── SPIN (normal wheel) ──────────────────────────────────────
 document.getElementById('spinBtn').addEventListener('click', async () => {
-  const activeList = appState.lists.find(l => l.id === appState.activeListId);
-  const availableWords = getAvailableWords(activeList);
-  if (!activeList || availableWords.length < 2 || isSpinning) return;
-  document.getElementById('spinBtn').disabled = true;
-  document.getElementById('resultWord').textContent = '...';
-  document.getElementById('resultWord').className = 'result-word';
-  await api('POST', '/api/spinning', { spinning: true });
-  spinWheel(availableWords, async (winner) => {
-    await api('POST', '/api/spin', { word: winner });
-    document.getElementById('spinBtn').disabled = false;
+  const activeList = appState.lists.find(l=>l.id===appState.activeListId);
+  const avail = getAvailableWords(activeList);
+  if (!activeList||avail.length<2||isSpinning) return;
+  document.getElementById('spinBtn').disabled=true;
+  document.getElementById('resultWord').textContent='...';
+  document.getElementById('resultWord').className='result-word';
+  await api('POST','/api/spinning',{spinning:true});
+  spinWheel(avail, async winner=>{
+    await api('POST','/api/spin',{word:winner, isMasterRound:false});
+    document.getElementById('spinBtn').disabled=false;
     launchConfetti();
   });
 });
 
+// ─── MASTER ROUND MODAL LOGIC ─────────────────────────────────
+
+function showMRPhase(phase) {
+  document.querySelectorAll('.mr-phase').forEach(p => p.classList.remove('active'));
+  document.getElementById(phase).classList.add('active');
+}
+
+function openMRModal() {
+  // Reset to spin phase
+  mrSelectedNum = null;
+  mrSelectedListId = null;
+  mrSelectedWords = [];
+  document.getElementById('mrSpinResult').innerHTML = '—';
+  document.getElementById('mrVerListaBtn').disabled = true;
+  showMRPhase('mrPhaseSpин');
+  document.getElementById('mrModal').classList.add('open');
+  drawMRWheel(mrAngle);
+  // Notify guest that host is in MR modal
+  api('POST', '/api/master-round/modal-open');
+}
+
+function closeMRModal() {
+  document.getElementById('mrModal').classList.remove('open');
+  // Notify guest to return to normal state
+  api('POST', '/api/master-round/modal-close');
+  // Make sure MR is deactivated on server too
+  api('POST', '/api/master-round/deactivate');
+}
+
+document.getElementById('masterRoundBtn').addEventListener('click', openMRModal);
+
+// Cancel from spin phase
+document.getElementById('mrCancelBtn').addEventListener('click', closeMRModal);
+
+// Spin the MR wheel
+document.getElementById('mrSpinBtn').addEventListener('click', () => {
+  if (mrSpinning) return;
+  const grade = document.getElementById('mrGradeSelect').value;
+  if (!grade) { alert('Selecciona un grado.'); return; }
+  document.getElementById('mrSpinBtn').disabled = true;
+  document.getElementById('mrVerListaBtn').disabled = true;
+  document.getElementById('mrSpinResult').innerHTML = '...';
+
+  spinMRWheel(number => {
+    mrSelectedNum = number;
+    const matched = appState.lists.find(l =>
+      l.type === 'masterRound' && l.grade === grade && l.listNumber === number
+    );
+    mrSelectedListId = matched ? matched.id : null;
+    mrSelectedWords = matched ? matched.words : [];
+
+    const res = document.getElementById('mrSpinResult');
+    res.innerHTML = `<div>⚡ Lista #${number}</div>`;
+    if (matched) {
+      res.innerHTML += `<div class="mr-list-found">✅ "${esc(matched.name)}" — ${matched.words.length} palabras</div>`;
+    } else {
+      res.innerHTML += `<div class="mr-list-missing">⚠️ Sin lista asignada para ${esc(grade)} #${number}</div>`;
+    }
+
+    document.getElementById('mrSpinBtn').disabled = false;
+    document.getElementById('mrVerListaBtn').disabled = false;
+    launchConfetti(['#8b5cf6','#a78bfa','#c4b5fd','#ede9fe','#7c3aed']);
+  });
+});
+
+// "Ver Lista de Palabras" — switch to word list phase inside modal
+document.getElementById('mrVerListaBtn').addEventListener('click', () => {
+  if (mrSelectedNum === null) return;
+  const grade = document.getElementById('mrGradeSelect').value;
+
+  // Populate words phase header
+  document.getElementById('mrWordsBadgeNumber').textContent = mrSelectedNum;
+  document.getElementById('mrWordsListGrade').textContent = grade;
+
+  const matched = appState.lists.find(l =>
+    l.type === 'masterRound' && l.grade === grade && l.listNumber === mrSelectedNum
+  );
+
+  if (matched) {
+    document.getElementById('mrWordsListName').textContent = matched.name;
+    document.getElementById('mrNoListWarning').style.display = 'none';
+    document.getElementById('mrWordsGridModal').innerHTML = matched.words.map(w =>
+      `<div class="mr-word-chip-modal">${esc(w)}</div>`
+    ).join('');
+
+    // Also notify server so guest sees the list — send activate signal
+    api('POST', '/api/master-round/activate', { number: mrSelectedNum, grade });
+  } else {
+    document.getElementById('mrWordsListName').textContent = `MR Lista #${mrSelectedNum}`;
+    document.getElementById('mrNoListWarning').style.display = 'block';
+    document.getElementById('mrWordsGridModal').innerHTML = '';
+    api('POST', '/api/master-round/activate', { number: mrSelectedNum, grade });
+  }
+
+  showMRPhase('mrPhaseWords');
+});
+
+// "Volver a tirar ruleta" — back to spin phase
+document.getElementById('mrRetryBtn').addEventListener('click', () => {
+  mrSelectedNum = null;
+  mrSelectedListId = null;
+  mrSelectedWords = [];
+  document.getElementById('mrSpinResult').innerHTML = '—';
+  document.getElementById('mrVerListaBtn').disabled = true;
+  showMRPhase('mrPhaseSpин');
+  // Reset server MR state back to just modal-open
+  api('POST', '/api/master-round/modal-open');
+  drawMRWheel(mrAngle);
+});
+
+// "Salir de Master Round" from words phase
+document.getElementById('mrExitFromWordsBtn').addEventListener('click', closeMRModal);
+
 // ─── SSE ──────────────────────────────────────────────────────
 function connectSSE() {
-  const evtSource = new EventSource('/api/events');
-  evtSource.onopen = () => {
-    document.getElementById('statusDot').className = 'status-dot live';
-    document.getElementById('statusLabel').textContent = 'En vivo';
-  };
-  evtSource.onmessage = e => {
-    const data = JSON.parse(e.data);
-    if (data.type === 'state') {
-      const prev = appState.currentWord;
-      appState = data.state;
-      if (appState.currentWord && appState.currentWord !== prev) {
-        document.getElementById('resultWord').textContent = appState.currentWord;
-        document.getElementById('resultWord').className = 'result-word winner';
+  const es = new EventSource('/api/events');
+  es.onopen = () => { document.getElementById('statusDot').className='status-dot live'; document.getElementById('statusLabel').textContent='En vivo'; };
+  es.onmessage = e => {
+    const data=JSON.parse(e.data);
+    if(data.type==='state') {
+      const prev=appState.currentWord;
+      appState=data.state;
+      if(appState.currentWord&&appState.currentWord!==prev){
+        document.getElementById('resultWord').textContent=appState.currentWord;
+        document.getElementById('resultWord').className='result-word winner';
       }
-      renderLists();
-      renderEditor();
-      renderWheel();
+      render();
     }
   };
-  evtSource.onerror = () => {
-    document.getElementById('statusDot').className = 'status-dot error';
-    document.getElementById('statusLabel').textContent = 'Sin conexión';
-    evtSource.close();
-    setTimeout(connectSSE, 3000);
-  };
+  es.onerror = () => { document.getElementById('statusDot').className='status-dot error'; document.getElementById('statusLabel').textContent='Sin conexión'; es.close(); setTimeout(connectSSE,3000); };
 }
 
 function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 
 // ─── INIT ─────────────────────────────────────────────────────
 connectSSE();
-api('GET', '/api/state').then(s => { appState = s; render(); });
+api('GET','/api/state').then(s=>{ appState=s; render(); });
+drawMRWheel(0);
 </script>
 </body>
 </html>

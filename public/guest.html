@@ -11,6 +11,7 @@
 :root {
   --gold: #F4B73B; --gold-lt: #FFDA89; --yellow: #FFD220;
   --green: #B2CC15; --green-dk: #99B71C; --gray: #606060; --white: #FFFFFF;
+  --purple: #8b5cf6; --purple-dk: #7c3aed;
 }
 body {
   font-family: 'Nunito', sans-serif; background: var(--yellow);
@@ -35,46 +36,95 @@ body::before {
 .status-dot.live { background: #4CAF50; box-shadow: 0 0 6px #4CAF50; animation: pulse 1.5s infinite; }
 .status-dot.error { background: #f44336; }
 @keyframes pulse { 0%,100% { box-shadow: 0 0 6px #4CAF50; } 50% { box-shadow: 0 0 14px #4CAF50; } }
-
+ 
 .main {
   flex: 1; display: flex; flex-direction: column;
   align-items: center; justify-content: center;
   padding: 2rem; position: relative; z-index: 1; gap: 1.5rem;
 }
-
-/* WAITING */
+ 
+/* ── WAITING (estado inicial) ── */
 .waiting-state { text-align: center; }
 .waiting-bee { font-size: 6rem; display: block; animation: float 3s ease-in-out infinite; margin-bottom: 1rem; }
 @keyframes float { 0%,100% { transform: translateY(0) rotate(-5deg); } 50% { transform: translateY(-15px) rotate(5deg); } }
 .waiting-text { font-family: 'Fredoka One', cursive; font-size: 2rem; color: var(--gray); text-shadow: 2px 2px 0 rgba(255,255,255,0.5); }
 .waiting-sub { font-size: 1rem; color: var(--gray); opacity: 0.7; margin-top: 0.5rem; }
-
-/* SPINNING */
+ 
+/* ── SPINNING ── */
 .spinning-state { display: none; text-align: center; }
 .spinning-emoji { font-size: 6rem; animation: spin 0.8s linear infinite; display: block; margin-bottom: 1rem; }
 @keyframes spin { from { transform: rotate(0); } to { transform: rotate(360deg); } }
 .spinning-text { font-family: 'Fredoka One', cursive; font-size: 2rem; color: var(--gray); }
-
-/* WORD REVEAL */
+ 
+/* ── MASTER ROUND MODAL OPEN (esperando que el host gire) ── */
+.mr-waiting-state {
+  display: none; text-align: center; flex-direction: column; align-items: center; gap: 1rem;
+}
+.mr-waiting-card {
+  background: white; border-radius: 32px; padding: 3rem 4rem;
+  border: 5px solid var(--purple); box-shadow: 0 10px 0 #c4b5fd, 0 20px 60px rgba(139,92,246,0.2);
+  max-width: 90vw; min-width: 320px; position: relative; overflow: hidden;
+  animation: mrCardIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+@keyframes mrCardIn { 0% { transform: scale(0.5) rotate(-5deg); opacity: 0; } 100% { transform: scale(1) rotate(0); opacity: 1; } }
+.mr-waiting-bolt { font-size: 5rem; display: block; animation: boltPulse 1.2s ease-in-out infinite; }
+@keyframes boltPulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.15); } }
+.mr-waiting-title { font-family: 'Fredoka One', cursive; font-size: 2.8rem; color: var(--purple-dk); margin-top: 0.5rem; }
+.mr-waiting-sub { font-size: 1rem; color: var(--purple); opacity: 0.8; margin-top: 0.25rem; font-weight: 700; }
+ 
+/* ── MASTER ROUND CONFIRMED (lista asignada) ── */
+.mr-active-state {
+  display: none; text-align: center; flex-direction: column; align-items: center; gap: 1.5rem;
+}
+.mr-active-card {
+  background: white; border-radius: 32px; padding: 3rem 4rem;
+  border: 5px solid var(--purple); box-shadow: 0 10px 0 #c4b5fd, 0 20px 60px rgba(139,92,246,0.2);
+  max-width: 90vw; min-width: 320px; position: relative; overflow: hidden;
+}
+.mr-active-card::before { content: '⚡'; position: absolute; top: -10px; right: -10px; font-size: 3rem; opacity: 0.12; }
+.mr-round-label { font-size: 0.85rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.15em; color: var(--purple); opacity: 0.7; margin-bottom: 0.5rem; }
+.mr-list-number { font-family: 'Fredoka One', cursive; font-size: clamp(3rem, 10vw, 7rem); color: var(--purple-dk); line-height: 1; animation: wordPop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+@keyframes wordPop { 0% { transform: scale(0.3) rotate(-8deg); opacity: 0; } 60% { transform: scale(1.1) rotate(2deg); } 100% { transform: scale(1) rotate(0deg); opacity: 1; } }
+.mr-words-panel {
+  background: white; border-radius: 24px; padding: 1.5rem 2rem;
+  border: 3px solid var(--purple); box-shadow: 0 6px 0 #c4b5fd, 0 10px 30px rgba(139,92,246,0.12);
+  max-width: 90vw; width: 560px;
+  animation: fadeIn 0.5s 0.3s both;
+}
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.mr-words-panel-title { font-family: 'Fredoka One', cursive; font-size: 1.1rem; color: var(--purple-dk); margin-bottom: 1rem; }
+.mr-words-grid { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; }
+.mr-word-chip {
+  background: #ede9fe; border: 2px solid #d0b8ff; border-radius: 10px;
+  padding: 0.35rem 0.8rem; font-family: 'Fredoka One', cursive;
+  font-size: 1.05rem; color: var(--purple-dk);
+}
+ 
+/* ── WORD REVEAL (normal) ── */
 .word-reveal { display: none; text-align: center; flex-direction: column; align-items: center; gap: 1.5rem; }
 .reveal-card {
   background: white; border-radius: 32px; padding: 3rem 4rem;
   border: 5px solid var(--gold); box-shadow: 0 10px 0 var(--gold-lt), 0 20px 60px rgba(0,0,0,0.15);
   max-width: 90vw; min-width: 320px; position: relative; overflow: hidden;
 }
+.reveal-card.master-card { border-color: var(--purple); box-shadow: 0 10px 0 #c4b5fd, 0 20px 60px rgba(139,92,246,0.2); }
 .reveal-card::before { content: '🐝'; position: absolute; top: -10px; right: -10px; font-size: 3rem; opacity: 0.15; }
 .reveal-label { font-size: 0.8rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.15em; color: var(--gray); opacity: 0.5; margin-bottom: 1rem; }
 .reveal-word { font-family: 'Fredoka One', cursive; font-size: clamp(3rem, 10vw, 7rem); color: var(--gray); line-height: 1; word-break: break-word; }
+.reveal-word.master { color: var(--purple-dk); }
 .reveal-word.animate { animation: wordPop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
-@keyframes wordPop { 0% { transform: scale(0.3) rotate(-8deg); opacity: 0; } 60% { transform: scale(1.1) rotate(2deg); } 100% { transform: scale(1) rotate(0deg); opacity: 1; } }
 .reveal-decoration { display: flex; gap: 1rem; font-size: 2rem; animation: fadeIn 0.5s 0.3s both; }
-@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 .list-tag { background: var(--yellow); border: 2px solid var(--gold); border-radius: 20px; padding: 0.4rem 1.2rem; font-size: 0.85rem; font-weight: 800; color: var(--gray); animation: fadeIn 0.5s 0.5s both; }
 .list-tag span { color: var(--green-dk); }
-
+.list-tag.master-tag { background: #f5f0ff; border-color: var(--purple); }
+.list-tag.master-tag span { color: var(--purple-dk); }
+ 
+.mr-indicator { background: linear-gradient(135deg, var(--purple), var(--purple-dk)); color: white; border-radius: 20px; padding: 0.5rem 1.5rem; font-family: 'Fredoka One', cursive; font-size: 1.2rem; animation: fadeIn 0.5s both; box-shadow: 0 4px 20px rgba(139,92,246,0.4); display: none; }
+.mr-indicator.visible { display: block; }
+ 
 .fs-btn { position: fixed; bottom: 1.5rem; right: 1.5rem; background: rgba(255,255,255,0.7); border: 2px solid var(--gold); border-radius: 12px; padding: 0.5rem 0.8rem; font-size: 1.2rem; cursor: pointer; z-index: 20; backdrop-filter: blur(4px); transition: all 0.2s; }
 .fs-btn:hover { background: white; transform: scale(1.1); }
-
+ 
 #confettiCanvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 999; }
 </style>
 </head>
@@ -87,50 +137,75 @@ body::before {
     <span id="statusLabel">Conectando...</span>
   </div>
 </div>
-
+ 
 <div class="main">
+  <!-- Estado 1: esperando al host -->
   <div class="waiting-state" id="waitingState">
     <span class="waiting-bee">🐝</span>
     <div class="waiting-text">Esperando al host...</div>
     <div class="waiting-sub">La palabra seleccionada aparecerá aquí automáticamente</div>
   </div>
-
+ 
+  <!-- Estado 2: girando ruleta -->
   <div class="spinning-state" id="spinningState">
     <span class="spinning-emoji">🎡</span>
     <div class="spinning-text">¡Girando la ruleta!</div>
   </div>
-
+ 
+  <!-- Estado 3: modal MR abierto en el host (aún no confirmado) -->
+  <div class="mr-waiting-state" id="mrWaitingState">
+    <div class="mr-waiting-card">
+      <span class="mr-waiting-bolt">⚡</span>
+      <div class="mr-waiting-title">Master Round</div>
+      <div class="mr-waiting-sub">El host está seleccionando la lista...</div>
+    </div>
+  </div>
+ 
+  <!-- Estado 4: MR confirmada — muestra número y lista de palabras -->
+  <div class="mr-active-state" id="mrActiveState">
+    <div class="mr-active-card">
+      <div class="mr-round-label">⚡ Master Round — Tu lista es la número</div>
+      <div class="mr-list-number" id="mrListNumber">—</div>
+    </div>
+    <div class="mr-words-panel" id="mrWordsPanel" style="display:none">
+      <div class="mr-words-panel-title">📖 Palabras de esta ronda</div>
+      <div class="mr-words-grid" id="mrWordsGrid"></div>
+    </div>
+  </div>
+ 
+  <!-- Estado 5: palabra revelada (normal o MR) -->
   <div class="word-reveal" id="wordReveal">
-    <div class="reveal-card">
+    <div class="mr-indicator" id="mrIndicator">⚡ MASTER ROUND</div>
+    <div class="reveal-card" id="revealCard">
       <div class="reveal-label">🏆 Palabra Seleccionada</div>
       <div class="reveal-word" id="revealWord">—</div>
     </div>
-    <div class="reveal-decoration">⭐ 🎯 ⭐</div>
+    <div class="reveal-decoration" id="revealDecoration">⭐ 🎯 ⭐</div>
     <div class="list-tag" id="listTag" style="display:none">Lista: <span id="listTagName">—</span></div>
   </div>
 </div>
-
+ 
 <button class="fs-btn" id="fsBtn" title="Pantalla completa">⛶</button>
 <canvas id="confettiCanvas"></canvas>
-
+ 
 <script>
 let lastWord = null;
-
+ 
 // ─── CONFETTI ─────────────────────────────────────────────────
 const confettiCanvas = document.getElementById('confettiCanvas');
 const cctx = confettiCanvas.getContext('2d');
-let confettiParts = [];
-function launchConfetti() {
+function launchConfetti(colors) {
+  const cols = colors || ['#FFD220','#F4B73B','#B2CC15','#FFFFFF','#99B71C','#FFDA89'];
   confettiCanvas.width = window.innerWidth; confettiCanvas.height = window.innerHeight;
-  confettiParts = Array.from({length: 150}, () => ({
+  let parts = Array.from({length: 150}, () => ({
     x: Math.random() * confettiCanvas.width, y: -20 - Math.random() * 100,
     vx: (Math.random() - 0.5) * 6, vy: 2 + Math.random() * 5,
-    color: ['#FFD220','#F4B73B','#B2CC15','#FFFFFF','#99B71C','#FFDA89','#606060'][Math.floor(Math.random()*7)],
+    color: cols[Math.floor(Math.random()*cols.length)],
     size: 8 + Math.random() * 10, rot: Math.random() * Math.PI * 2, rotV: (Math.random() - 0.5) * 0.2
   }));
   (function anim() {
     cctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height); let alive = false;
-    confettiParts.forEach(p => {
+    parts.forEach(p => {
       p.x += p.vx; p.y += p.vy; p.vy += 0.1; p.rot += p.rotV;
       if (p.y < confettiCanvas.height + 60) {
         alive = true; cctx.save(); cctx.translate(p.x, p.y); cctx.rotate(p.rot);
@@ -141,83 +216,139 @@ function launchConfetti() {
     else cctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
   })();
 }
-
+ 
+// ─── HIDE ALL STATES ──────────────────────────────────────────
+function hideAll() {
+  document.getElementById('waitingState').style.display   = 'none';
+  document.getElementById('spinningState').style.display  = 'none';
+  document.getElementById('mrWaitingState').style.display = 'none';
+  document.getElementById('mrActiveState').style.display  = 'none';
+  document.getElementById('wordReveal').style.display     = 'none';
+  // reset flex displays for ones that use flex
+  document.getElementById('mrWaitingState').style.display = 'none';
+  document.getElementById('mrActiveState').style.display  = 'none';
+  document.getElementById('wordReveal').style.display     = 'none';
+}
+ 
 // ─── APPLY STATE ──────────────────────────────────────────────
 function applyState(state) {
-  const waiting  = document.getElementById('waitingState');
-  const spinning = document.getElementById('spinningState');
-  const reveal   = document.getElementById('wordReveal');
-
+  // ESTADO 2: girando ruleta
   if (state.spinning) {
-    waiting.style.display  = 'none';
-    spinning.style.display = 'block';
-    reveal.style.display   = 'none';
+    hideAll();
+    document.getElementById('spinningState').style.display = 'block';
     return;
   }
-
-  spinning.style.display = 'none';
-
-  if (state.currentWord) {
-    waiting.style.display = 'none';
-    reveal.style.display  = 'flex';
-
-    const el = document.getElementById('revealWord');
-    el.textContent = state.currentWord;
-
-    if (state.currentWord !== lastWord) {
-      el.className = 'reveal-word';
-      void el.offsetWidth;
-      el.className = 'reveal-word animate';
-      launchConfetti();
-    }
-
-    // List tag
-    const activeList = (state.lists || []).find(l => l.id === state.activeListId);
-    if (activeList) {
-      document.getElementById('listTagName').textContent = activeList.name;
-      document.getElementById('listTag').style.display = 'block';
-    } else {
-      document.getElementById('listTag').style.display = 'none';
-    }
-  } else {
-    waiting.style.display = 'block';
-    reveal.style.display  = 'none';
+ 
+  // ESTADO 3: modal MR abierto pero aún no confirmado
+  if (state.masterRoundModal && !state.masterRoundActive) {
+    hideAll();
+    document.getElementById('mrWaitingState').style.display = 'flex';
+    return;
   }
-
-  lastWord = state.currentWord;
+ 
+  // ESTADO 4: MR confirmada, sin palabra girada todavía
+  if (state.masterRoundActive && !state.currentWord) {
+    hideAll();
+    document.getElementById('mrActiveState').style.display = 'flex';
+ 
+    // Número de lista
+    document.getElementById('mrListNumber').textContent = state.masterRoundNumber || '—';
+ 
+    // Panel de palabras
+    const panel = document.getElementById('mrWordsPanel');
+    const grid  = document.getElementById('mrWordsGrid');
+    if (state.masterRoundWords && state.masterRoundWords.length > 0) {
+      grid.innerHTML = state.masterRoundWords.map(w =>
+        `<div class="mr-word-chip">${esc(w)}</div>`
+      ).join('');
+      panel.style.display = 'block';
+    } else {
+      panel.style.display = 'none';
+    }
+ 
+    launchConfetti(['#8b5cf6','#a78bfa','#c4b5fd','#ede9fe','#7c3aed']);
+    return;
+  }
+ 
+  // ESTADO 5: hay una palabra seleccionada (normal o MR con palabra girada)
+  if (state.currentWord) {
+    const isMaster = state.masterRoundActive;
+    hideAll();
+    document.getElementById('wordReveal').style.display = 'flex';
+ 
+    const el   = document.getElementById('revealWord');
+    const card = document.getElementById('revealCard');
+    const dec  = document.getElementById('revealDecoration');
+    const mrInd = document.getElementById('mrIndicator');
+    const listTag = document.getElementById('listTag');
+    const listTagName = document.getElementById('listTagName');
+ 
+    el.textContent = state.currentWord;
+    card.className = 'reveal-card' + (isMaster ? ' master-card' : '');
+    dec.innerHTML  = isMaster ? '⚡ ⭐ ⚡' : '⭐ 🎯 ⭐';
+    mrInd.className = 'mr-indicator' + (isMaster ? ' visible' : '');
+ 
+    if (state.currentWord !== lastWord) {
+      el.className = 'reveal-word' + (isMaster ? ' master' : '');
+      void el.offsetWidth;
+      el.className = 'reveal-word' + (isMaster ? ' master' : '') + ' animate';
+      launchConfetti(isMaster ? ['#8b5cf6','#a78bfa','#c4b5fd','#ede9fe','#7c3aed'] : null);
+    } else {
+      el.className = 'reveal-word' + (isMaster ? ' master' : '');
+    }
+ 
+    const listId = isMaster ? state.masterRoundListId : state.activeListId;
+    const activeList = (state.lists || []).find(l => l.id === listId);
+    if (activeList) {
+      listTagName.textContent = activeList.name;
+      listTag.className = 'list-tag' + (isMaster ? ' master-tag' : '');
+      listTag.style.display = 'block';
+    } else {
+      listTag.style.display = 'none';
+    }
+ 
+    lastWord = state.currentWord;
+    return;
+  }
+ 
+  // ESTADO 1: estado inicial — esperando al host
+  hideAll();
+  document.getElementById('waitingState').style.display = 'block';
+  lastWord = null;
 }
-
+ 
+function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+ 
 function setStatus(live) {
   document.getElementById('statusDot').className = 'status-dot ' + (live ? 'live' : 'error');
   document.getElementById('statusLabel').textContent = live ? 'En vivo' : 'Sin conexión';
 }
-
+ 
 // ─── SSE CONNECTION ───────────────────────────────────────────
 function connectSSE() {
   const evtSource = new EventSource('/api/events');
-
   evtSource.onopen = () => setStatus(true);
-
   evtSource.onmessage = e => {
     const data = JSON.parse(e.data);
     if (data.type === 'state') applyState(data.state);
   };
-
   evtSource.onerror = () => {
     setStatus(false);
     evtSource.close();
-    setTimeout(connectSSE, 3000); // auto-reconnect
+    setTimeout(connectSSE, 3000);
   };
 }
-
+ 
 // ─── FULLSCREEN ───────────────────────────────────────────────
 document.getElementById('fsBtn').addEventListener('click', () => {
   if (!document.fullscreenElement) document.documentElement.requestFullscreen();
   else document.exitFullscreen();
 });
-
+ 
 // ─── INIT ─────────────────────────────────────────────────────
 connectSSE();
+fetch('/api/state').then(r => r.json()).then(applyState);
 </script>
 </body>
 </html>
+ 
